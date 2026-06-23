@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatah Rachmat — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────── */
+    :root {
+      --ink:          #111111;
+      --canvas:       #ffffff;
+      --soft-cloud:   #f5f5f5;
+      --charcoal:     #39393b;
+      --ash:          #4b4b4d;
+      --mute:         #707072;
+      --stone:        #9e9ea0;
+      --hairline:     #cacacb;
+      --hairline-soft:#e5e5e5;
+      --sale:         #d30005;
+      --info:         #1151ff;
+      --accent-pink:  #ed1aa0;
+    }
+
+    /* ─── RESET ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', Helvetica, Arial, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── UTILITY BAR ────────────────────────── */
+    .utility-bar {
+      background: var(--soft-cloud);
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .utility-bar span { opacity: .7; }
+
+    /* ─── PRIMARY NAV ────────────────────────── */
+    .primary-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--canvas);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      box-shadow: inset 0 -1px 0 var(--hairline-soft);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .nav-links a {
+      opacity: .7;
+      transition: opacity .15s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      background: var(--ink);
+      color: var(--canvas);
+      border-radius: 9999px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: opacity .15s;
+    }
+    .nav-cta:hover { opacity: .8; }
+
+    /* ─── HERO / CAMPAIGN TILE ───────────────── */
+    .hero {
+      position: relative;
+      background: var(--ink);
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px 24px 48px;
+      overflow: hidden;
+    }
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(255,255,255,.015) 2px,
+          rgba(255,255,255,.015) 4px
+        );
+      pointer-events: none;
+    }
+    .hero-grid-accent {
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background:
+        linear-gradient(135deg, #1a1a1a 0%, #000 60%),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,.03) 60px,
+          rgba(255,255,255,.03) 61px
+        );
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .hero-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 10vw, 128px);
+      line-height: 0.88;
+      color: var(--canvas);
+      text-transform: uppercase;
+      position: relative;
+      max-width: 700px;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--canvas);
+    }
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--stone);
+      margin-top: 20px;
+      max-width: 400px;
+      line-height: 1.6;
+      position: relative;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      position: relative;
+    }
+    .btn-primary {
+      background: var(--canvas);
+      color: var(--ink);
+      border-radius: 9999px;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 500;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity .15s, transform .1s;
+    }
+    .btn-primary:hover { opacity: .85; }
+    .btn-primary:active { transform: scale(0.97); opacity: .5; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--canvas);
+      border: 1.5px solid rgba(255,255,255,.3);
+      border-radius: 9999px;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 500;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color .15s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,.7); }
+
+    /* ─── SECTION WRAPPER ────────────────────── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 0.92;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    /* ─── STATS STRIP ────────────────────────── */
+    .stats-strip {
+      background: var(--soft-cloud);
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--hairline);
+    }
+    .stat-cell {
+      background: var(--soft-cloud);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--mute);
+    }
+
+    /* ─── PROJECT CARDS ──────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--hairline);
+    }
+    .project-card {
+      display: block;
+      background: var(--canvas);
+      border-right: 1px solid var(--hairline);
+      padding: 0;
+      cursor: pointer;
+      transition: background .15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card:last-child { border-right: none; }
+    .project-card:hover { background: var(--soft-cloud); }
+    .project-card:hover .card-arrow { transform: translate(4px, -4px); }
+
+    .card-image-area {
+      background: var(--soft-cloud);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+    /* Unique visual per card */
+    .card-image-area.ryoapi {
+      background: #0d0d0d;
+    }
+    .card-image-area.menfess {
+      background: #f0f4ff;
+    }
+    .card-image-area.ryobot {
+      background: #001a00;
+    }
+
+    /* RyoAPI — terminal grid */
+    .card-image-area.ryoapi::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg, transparent, transparent 18px,
+          rgba(0,255,100,.05) 18px, rgba(0,255,100,.05) 19px
+        ),
+        repeating-linear-gradient(
+          90deg, transparent, transparent 18px,
+          rgba(0,255,100,.05) 18px, rgba(0,255,100,.05) 19px
+        );
+    }
+    .ryoapi-icon {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      color: rgba(0,255,80,.8);
+      line-height: 1;
+      position: relative;
+      text-shadow: 0 0 40px rgba(0,255,80,.4);
+    }
+
+    /* Campus Menfess — soft blue wave */
+    .menfess-icon {
+      position: relative;
+    }
+    .menfess-bubble {
+      width: 64px;
+      height: 64px;
+      border-radius: 50% 50% 50% 0;
+      background: var(--info);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-8deg);
+    }
+    .menfess-bubble::after {
+      content: '♥';
+      font-size: 28px;
+      color: var(--canvas);
+      transform: rotate(8deg);
+      display: block;
+    }
+    .card-image-area.menfess::after {
+      content: '';
+      position: absolute;
+      bottom: -20px; left: -20px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(17,81,255,.06);
+    }
+
+    /* RyoBot — WhatsApp green pulse */
+    .ryobot-icon {
+      font-size: 64px;
+      position: relative;
+      filter: drop-shadow(0 0 20px rgba(37,211,102,.5));
+    }
+    .card-image-area.ryobot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 60%, rgba(37,211,102,.12) 0%, transparent 70%);
+    }
+
+    .card-body {
+      padding: 20px 20px 24px;
+    }
+    .card-badge {
+      display: inline-block;
+      background: var(--soft-cloud);
+      border: 1px solid var(--hairline);
+      border-radius: 9999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--mute);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--hairline-soft);
+      padding-top: 16px;
+    }
+    .card-link-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mute);
+      letter-spacing: .5px;
+    }
+    .card-arrow {
+      width: 32px; height: 32px;
+      background: var(--ink);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+    .card-arrow svg { stroke: var(--canvas); }
+
+    /* ─── SKILLS SECTION ─────────────────────── */
+    .skills-wrap {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+    .skills-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .skills-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 12px;
+    }
+    .skills-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--canvas);
+      margin-bottom: 40px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,.08);
+    }
+    .skill-cell {
+      background: var(--ink);
+      padding: 28px 20px;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .skill-icon { font-size: 28px; margin-bottom: 10px; }
+    .skill-name {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .skill-desc {
+      font-size: 13px;
+      color: var(--stone);
+      line-height: 1.4;
+    }
+
+    /* ─── CONTACT / FOOTER ───────────────────── */
+    .contact-wrap {
+      border-top: 1px solid var(--hairline);
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    .contact-headline em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink);
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .contact-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 16px;
+      font-weight: 500;
+      transition: color .15s;
+      cursor: pointer;
+    }
+    .contact-link-row:hover { color: var(--mute); }
+    .contact-link-row:first-child { border-top: 1px solid var(--hairline); }
+    .link-arrow {
+      font-size: 18px;
+      transition: transform .2s;
+    }
+    .contact-link-row:hover .link-arrow { transform: translate(4px, -4px); }
+
+    footer {
+      background: var(--soft-cloud);
+      border-top: 1px solid var(--hairline);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 960px) {
+      .stats-inner { grid-template-columns: repeat(3, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card { border-right: none; border-bottom: 1px solid var(--hairline); }
+      .project-card:last-child { border-bottom: none; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-inner { grid-template-columns: 1fr; gap: 32px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 599px) {
+      .stats-inner { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .hero { min-height: 480px; }
+      .hero-grid-accent { display: none; }
+      .utility-bar .utility-right { display: none; }
+    }
+
+    /* scroll fade-in */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- UTILITY BAR -->
+  <div class="utility-bar">
+    <span>Open to work · Bandung, Indonesia</span>
+    <span class="utility-right">WhatsApp · GitHub · LinkedIn</span>
+  </div>
+
+  <!-- NAV -->
+  <nav class="primary-nav">
+    <div class="nav-logo">FR.</div>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-grid-accent"></div>
+    <p class="hero-eyebrow">Full Stack Developer &amp; Bot Engineer</p>
+    <h1 class="hero-headline">
+      Fatah<br><em>Rachmat</em>
+    </h1>
+    <p class="hero-sub">
+      Building APIs, WhatsApp bots, and web platforms people actually use.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">See My Work</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-cell fade-up">
+        <span class="stat-number">379+</span>
+        <span class="stat-label">Bot Plugins Built</span>
+      </div>
+      <div class="stat-cell fade-up">
+        <span class="stat-number">3+</span>
+        <span class="stat-label">Live Projects</span>
+      </div>
+      <div class="stat-cell fade-up">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Hours in Terminal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <p class="section-eyebrow">Selected Work</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <!-- RyoAPI -->
+      <a href="https://ryodev.my.id" target="_blank" rel="noopener" class="project-card fade-up">
+        <div class="card-image-area ryoapi">
+          <span class="ryoapi-icon">API</span>
+        </div>
+        <div class="card-body">
+          <span class="card-badge">REST API · Docs</span>
+          <h3 class="card-title">RyoAPI Docs</h3>
+          <p class="card-desc">Custom API gateway and documentation hub. Endpoints for media tools, AI integrations, and utilities powering the bot ecosystem.</p>
+          <div class="card-footer">
+            <span class="card-link-label">ryodev.my.id</span>
+            <span class="card-arrow">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12L12 2M12 2H5M12 2V9"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Campus Menfess -->
+      <a href="https://menfesspnc.vercel.app" target="_blank" rel="noopener" class="project-card fade-up">
+        <div class="card-image-area menfess">
+          <div class="menfess-icon">
+            <div class="menfess-bubble"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="card-badge">Web App · PNC</span>
+          <h3 class="card-title">Campus Menfess</h3>
+          <p class="card-desc">Anonymous confession &amp; song request platform for Politeknik Negeri Cilacap students. Built with Supabase, Vercel, and Deezer API.</p>
+          <div class="card-footer">
+            <span class="card-link-label">menfesspnc.vercel.app</span>
+            <span class="card-arrow">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12L12 2M12 2H5M12 2V9"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- RyoBot -->
+      <a href="https://wa.me/6287786434080" target="_blank" rel="noopener" class="project-card fade-up">
+        <div class="card-image-area ryobot">
+          <span class="ryobot-icon">🤖</span>
+        </div>
+        <div class="card-body">
+          <span class="card-badge">WhatsApp Bot · Node.js</span>
+          <h3 class="card-title">RyoAI WA Bot</h3>
+          <p class="card-desc">Feature-rich WhatsApp bot with 379+ plugins — sticker maker, downloader, AI chat, games, group tools, and leveling system built on Baileys.</p>
+          <div class="card-footer">
+            <span class="card-link-label">wa.me/6287786434080</span>
+            <span class="card-arrow">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12L12 2M12 2H5M12 2V9"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <div class="skills-wrap" id="skills">
+    <div class="skills-inner">
+      <p class="skills-eyebrow">Stack</p>
+      <h2 class="skills-title">What I<br>Work With</h2>
+      <div class="skills-grid">
+        <div class="skill-cell fade-up">
+          <div class="skill-icon">⚡</div>
+          <div class="skill-name">Node.js / ES Modules</div>
+          <div class="skill-desc">Backend, bots, APIs — primary runtime</div>
+        </div>
+        <div class="skill-cell fade-up">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">Baileys Framework</div>
+          <div class="skill-desc">WhatsApp bot engine, custom forks</div>
+        </div>
+        <div class="skill-cell fade-up">
+          <div class="skill-icon">⚛️</div>
+          <div class="skill-name">React / Next.js</div>
+          <div class="skill-desc">Frontend web apps and dashboards</div>
+        </div>
+        <div class="skill-cell fade-up">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-name">Supabase / PostgreSQL</div>
+          <div class="skill-desc">Backend-as-a-service, realtime DB</div>
+        </div>
+        <div class="skill-cell fade-up">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-name">REST API Design</div>
+          <div class="skill-desc">Endpoints, docs, rate limiting</div>
+        </div>
+        <div class="skill-cell fade-up">
+          <div class="skill-icon">🚀</div>
+          <div class="skill-name">Vercel / Deploy</div>
+          <div class="skill-desc">Serverless functions, CI/CD</div>
+        </div>
+        <div class="skill-cell fade-up">
+          <div class="skill-icon">🧠</div>
+          <div class="skill-name">AI Integration</div>
+          <div class="skill-desc">Groq, Anthropic API, prompt design</div>
+        </div>
+        <div class="skill-cell fade-up">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">CSS / UI Design</div>
+          <div class="skill-desc">Component design, responsive layouts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact-wrap" id="contact">
+    <div class="contact-inner">
+      <div>
+        <h2 class="contact-headline">
+          Let's<br><em>Build</em><br>Something.
+        </h2>
+      </div>
+      <div class="contact-links">
+        <a href="https://wa.me/6287786434080" target="_blank" rel="noopener" class="contact-link-row">
+          <span>WhatsApp</span>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a href="https://ryodev.my.id" target="_blank" rel="noopener" class="contact-link-row">
+          <span>RyoAPI · ryodev.my.id</span>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a href="https://menfesspnc.vercel.app" target="_blank" rel="noopener" class="contact-link-row">
+          <span>Campus Menfess</span>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Fatah Rachmat — RyooDev</span>
+      <span>Made with ☕ &amp; too many npm installs</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll fade-in observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
