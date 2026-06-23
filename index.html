@@ -4,23 +4,104 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fatah Rachmat — Developer Portfolio</title>
+  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   
+  <!-- Devicon for Tech Stack Icons -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    /* ─────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', -apple-system, sans-serif;
-      background: #fff;
+      background: #ffffff;
       color: #0a0a0a;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      line-height: 1.5;
     }
     a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ─────────────────────────────────────────────
+       ANIMATIONS (REVEAL & KEYFRAMES)
+    ───────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(var(--rot)); }
+      50% { transform: translateY(-15px) rotate(var(--rot)); }
+      100% { transform: translateY(0px) rotate(var(--rot)); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* ─────────────────────────────────────────────
+       TYPOGRAPHY & UTILITIES
+    ───────────────────────────────────────────── */
+    .text-center { text-align: center; }
+    .section-title {
+      font-size: clamp(32px, 4.5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: #000;
+      margin-bottom: 24px;
+    }
+    .btn-black {
+      background: #000;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-black:hover { background: #262626; }
+    .btn-black:active { transform: scale(0.98); }
+    
+    .btn-outline {
+      border: 1px solid #e5e5e5;
+      background: #fff;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s;
+    }
+    .btn-outline:hover { border-color: #a3a3a3; }
 
     /* ─────────────────────────────────────────────
        NAVBAR
@@ -28,1282 +109,729 @@
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 200;
-      background: rgba(255,255,255,0.95);
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid #e8e8e8;
-      height: 52px;
+      border-bottom: 1px solid #f0f0f0;
+      height: 64px;
       display: flex;
       align-items: center;
-      padding: 0 24px;
-      gap: 0;
+      justify-content: space-between;
+      padding: 0 40px;
     }
-    .navbar-logo {
+    .nav-left { display: flex; align-items: center; gap: 40px; }
+    .brand {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.05em;
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.3px;
-      margin-right: 36px;
-      flex-shrink: 0;
+      gap: 8px;
+      z-index: 10;
     }
-    .navbar-logo-icon {
-      width: 22px; height: 22px;
-      background: #2563eb;
+    .brand-icon {
+      width: 24px; height: 24px;
+      background: #000;
+      color: #fff;
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10px;
     }
-    .navbar-links {
+    .nav-links {
       display: flex;
-      gap: 0;
+      gap: 24px;
       list-style: none;
-      flex: 1;
     }
-    .navbar-links li a {
+    .nav-links a {
       font-size: 13px;
       font-weight: 500;
-      color: #444;
-      padding: 0 14px;
-      height: 52px;
+      color: #525252;
       display: flex;
       align-items: center;
       gap: 4px;
-      transition: color .15s;
+      transition: color 0.2s;
     }
-    .navbar-links li a:hover { color: #0a0a0a; }
-    .navbar-links li a .chevron { opacity: 0.5; stroke-width: 2.5px; }
-    
-    .navbar-cta {
-      background: #2563eb;
-      color: #fff;
-      border-radius: 6px;
-      padding: 8px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: background .15s;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .navbar-cta:hover { background: #1d4ed8; }
+    .nav-links a:hover { color: #000; }
+    .nav-links i { width: 12px; height: 12px; opacity: 0.6; }
 
     /* ─────────────────────────────────────────────
-       HERO
+       HERO (CLUTCH STYLE)
     ───────────────────────────────────────────── */
     .hero {
       position: relative;
-      min-height: 580px;
+      min-height: 80vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 80px 24px 60px;
+      padding-top: 80px;
       overflow: hidden;
-      background: #fff;
-    }
-    /* blue diagonal beam — top right */
-    .hero-beam {
-      position: absolute;
-      top: -60px;
-      right: -80px;
-      width: 520px;
-      height: 520px;
-      pointer-events: none;
-    }
-    .hero-beam::before {
-      content: '';
-      position: absolute;
-      top: 0; right: 0;
-      width: 100%; height: 100%;
-      background: conic-gradient(
-        from 200deg at 80% 20%,
-        transparent 0deg,
-        rgba(37,99,235,0.55) 18deg,
-        rgba(99,102,241,0.35) 30deg,
-        transparent 48deg
-      );
-      filter: blur(2px);
-    }
-    .hero-beam::after {
-      content: '';
-      position: absolute;
-      top: 10px; right: 30px;
-      width: 70%; height: 70%;
-      background: conic-gradient(
-        from 200deg at 80% 20%,
-        transparent 0deg,
-        rgba(37,99,235,0.3) 10deg,
-        transparent 22deg
-      );
-      filter: blur(6px);
-    }
-    /* black diagonal lines — top left */
-    .hero-lines {
-      position: absolute;
-      top: 0; left: 0;
-      width: 260px; height: 260px;
-      pointer-events: none;
-    }
-    .hero-lines svg { width: 100%; height: 100%; }
-
-    /* floating dot badges */
-    .hero-dot {
-      position: absolute;
-      width: 32px; height: 32px;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: #6b7280;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      transition: transform 0.3s ease;
-    }
-    .hero-dot:hover { transform: translateY(-4px); color: #2563eb; border-color: #bfdbfe; }
-    .hero-dot.d1 { top: 22%; left: 14%; }
-    .hero-dot.d2 { top: 38%; left: 8%; }
-    .hero-dot.d3 { top: 55%; left: 18%; }
-    .hero-dot.d4 { top: 18%; right: 22%; }
-    .hero-dot.d5 { top: 40%; right: 10%; }
-    .hero-dot.d6 { top: 62%; right: 18%; }
-
-    .hero-content { position: relative; max-width: 640px; }
-    .hero-headline {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(36px, 5.5vw, 58px);
-      font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: -0.5px;
-      color: #0a0a0a;
-      margin-bottom: 18px;
-    }
-    .hero-sub {
-      font-size: 15px;
-      color: #6b7280;
-      line-height: 1.6;
-      margin-bottom: 36px;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn-blue {
-      background: #2563eb;
-      color: #fff;
-      border-radius: 6px;
-      padding: 12px 24px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: background .15s, transform .1s;
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-blue:hover { background: #1d4ed8; }
-    .btn-blue:active { transform: scale(0.97); }
-    .btn-outline {
-      background: transparent;
-      color: #374151;
-      border: 1.5px solid #d1d5db;
-      border-radius: 6px;
-      padding: 12px 24px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: border-color .15s, color .15s;
-    }
-    .btn-outline:hover { border-color: #9ca3af; color: #111; }
-
-    /* ─────────────────────────────────────────────
-       TRUSTED BRANDS STRIP
-    ───────────────────────────────────────────── */
-    .brands-strip {
-      border-top: 1px solid #f0f0f0;
       border-bottom: 1px solid #f0f0f0;
-      padding: 28px 24px;
     }
-    .brands-inner {
-      max-width: 900px;
-      margin: 0 auto;
+    .hero-text {
       text-align: center;
+      z-index: 10;
+      max-width: 800px;
+      padding: 0 24px;
+      margin-bottom: 60px;
     }
-    .brands-label {
-      font-size: 12px;
-      color: #9ca3af;
-      letter-spacing: 0.5px;
-      margin-bottom: 18px;
+    .hero-text h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+      margin-bottom: 24px;
     }
-    .brands-logos {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 48px;
-      flex-wrap: wrap;
-    }
-    .brand-logo {
-      font-size: 13px;
-      font-weight: 700;
-      color: #9ca3af;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    /* ─────────────────────────────────────────────
-       SECTION SHARED
-    ───────────────────────────────────────────── */
-    .section-wrap {
-      max-width: 1080px;
+    .hero-text p {
+      font-size: 18px;
+      color: #525252;
+      max-width: 500px;
       margin: 0 auto;
-      padding: 80px 24px;
-    }
-    .section-center { text-align: center; }
-    .section-eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #6b7280;
-      margin-bottom: 14px;
-    }
-    .section-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.3px;
-      color: #0a0a0a;
-      margin-bottom: 16px;
-    }
-    .section-sub {
-      font-size: 15px;
-      color: #6b7280;
-      line-height: 1.65;
-      max-width: 520px;
-      margin: 0 auto 48px;
     }
 
-    /* ─────────────────────────────────────────────
-       SECTION 1 — EXTENDING ZERO TRUST (Projects)
-    ───────────────────────────────────────────── */
-    .products-row {
+    /* Graphic Area */
+    .hero-graphic {
+      position: relative;
+      width: 100%;
+      height: 400px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      gap: 0;
-      margin-bottom: 48px;
     }
-    .product-illustration {
-      flex: 1;
-      max-width: 200px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .product-illustration.center { transform: scale(1.12); z-index: 1; }
-    .product-illustration .illus-box {
-      width: 100%;
-      aspect-ratio: 1;
-      background: #f3f4f6;
-      border-radius: 12px;
-      border: 1px solid #e5e7eb;
+    
+    .hub-center {
+      position: absolute;
+      bottom: -60px;
+      width: 180px;
+      height: 180px;
+      background: #000;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      z-index: 5;
+      box-shadow: 0 0 0 20px rgba(0,0,0,0.05), 0 0 0 40px rgba(0,0,0,0.02);
     }
-    .product-illustration.ryoapi .illus-box { background: #0d0d12; }
-    .product-illustration.menfess .illus-box { background: #eff6ff; }
-    .product-illustration.ryobot .illus-box { background: #f0fdf4; }
-    
-    .product-illustration .illus-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #6b7280;
-      text-align: center;
+    .hub-center .brand-icon {
+      width: 60px; height: 60px; font-size: 24px; border: 2px solid #fff;
     }
 
-    /* grid animation inside illus-box */
-    .terminal-grid {
-      position: absolute; inset: 0;
-      background: repeating-linear-gradient(0deg, transparent, transparent 14px, rgba(0,255,80,.06) 14px, rgba(0,255,80,.06) 15px),
-                  repeating-linear-gradient(90deg, transparent, transparent 14px, rgba(0,255,80,.06) 14px, rgba(0,255,80,.06) 15px);
+    .beam-blue {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      width: 200%;
+      height: 300px;
+      background: linear-gradient(90deg, transparent 0%, #2563eb 40%, #60a5fa 100%);
+      transform-origin: bottom left;
+      transform: rotate(-15deg);
+      filter: blur(40px);
+      opacity: 0.8;
+      z-index: 1;
+      pointer-events: none;
+      animation: pulse 4s infinite ease-in-out;
     }
-    .terminal-text {
-      position: relative;
-      font-family: monospace;
-      font-size: 28px;
-      color: rgba(0,255,80,.9);
-      text-shadow: 0 0 20px rgba(0,255,80,.5);
+    .beam-dark {
+      position: absolute;
+      bottom: 30px;
+      right: 50%;
+      width: 200%;
+      height: 2px;
+      background: #000;
+      transform-origin: bottom right;
+      transform: rotate(15deg);
+      z-index: 2;
+    }
+    .beam-dark::before {
+      content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 2px;
+      background: #000; transform-origin: bottom right; transform: rotate(10deg);
+    }
+    .beam-dark::after {
+      content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 2px;
+      background: #000; transform-origin: bottom right; transform: rotate(-5deg);
     }
 
-    /* features 3-col */
-    .features-3col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border-top: 1px solid #e5e7eb;
-    }
-    .feature-col {
-      padding: 32px 28px;
-      border-right: 1px solid #e5e7eb;
-    }
-    .feature-col:last-child { border-right: none; }
-    .feature-col h4 {
-      font-size: 14px;
-      font-weight: 600;
-      color: #111;
-      margin-bottom: 8px;
-    }
-    .feature-col p {
-      font-size: 13px;
-      color: #6b7280;
-      line-height: 1.6;
-    }
-    .feature-col .feature-icon {
-      width: 32px; height: 32px;
-      background: #f3f4f6;
-      border-radius: 6px;
+    /* Floating Badges with animation */
+    .floating-badge {
+      position: absolute;
+      width: 36px; height: 36px;
+      background: #000;
+      border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      color: #4b5563;
-      margin-bottom: 14px;
+      color: #fff;
+      z-index: 4;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: float 4s ease-in-out infinite;
     }
+    .fb-1 { bottom: 180px; left: 20%; --rot: 15deg; animation-delay: 0s; }
+    .fb-2 { bottom: 260px; left: 35%; --rot: 5deg; animation-delay: 1s; }
+    .fb-3 { bottom: 120px; left: 40%; background: #fff; color: #000; border-color:#e5e5e5; --rot: 0deg; animation-delay: 0.5s; }
+    .fb-4 { bottom: 200px; right: 30%; background: #000; --rot: -10deg; animation-delay: 1.5s; }
+    .fb-5 { bottom: 100px; right: 15%; background: #2563eb; --rot: 0deg; animation-delay: 0.2s; }
+    .fb-6 { bottom: 280px; right: 25%; --rot: 20deg; animation-delay: 0.8s;}
 
     /* ─────────────────────────────────────────────
-       SECTION 2 — LANDSCAPE (Non-human identity / Skills)
+       TRUSTED BY
     ───────────────────────────────────────────── */
-    .landscape-section {
-      background: #fafafa;
-      border-top: 1px solid #f0f0f0;
+    .trusted-strip {
+      padding: 40px 24px;
       border-bottom: 1px solid #f0f0f0;
+      text-align: center;
+      background: #fafafa;
     }
-    .landscape-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 80px 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
+    .trusted-label {
+      font-size: 12px;
+      color: #737373;
+      margin-bottom: 24px;
     }
-    .landscape-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(26px, 3.5vw, 38px);
-      font-weight: 400;
-      line-height: 1.15;
-      margin-bottom: 36px;
-      color: #0a0a0a;
-    }
-    .landscape-bullets {
+    .trusted-logos {
       display: flex;
-      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .t-logo {
+      display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700;
+      color: #a3a3a3; filter: grayscale(100%); transition: filter 0.3s, color 0.3s;
+    }
+    .t-logo:hover { filter: grayscale(0%); color: #000; }
+    .t-logo i { font-size: 28px; }
+
+    /* ─────────────────────────────────────────────
+       SECTION 1: PROJECTS & HORIZONTAL SCROLL
+    ───────────────────────────────────────────── */
+    .section-pad { padding: 100px 24px; border-bottom: 1px solid #f0f0f0; }
+    .container { max-width: 1100px; margin: 0 auto; position: relative; }
+    
+    /* Header with Navigation Arrows */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+    }
+    .nav-arrows {
+      display: flex;
+      gap: 12px;
+    }
+    .arrow-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid #e5e5e5;
+      background: #fff;
+      color: #000;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .arrow-btn:hover { background: #000; color: #fff; border-color: #000; transform: scale(1.05); }
+
+    /* Horizontal Scroll Container */
+    .horizontal-scroll {
+      display: flex;
       gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 40px; /* Space for hover shadow */
+      margin: 0 -24px; /* Bleed to edge on mobile */
+      padding-left: 24px;
+      padding-right: 24px;
+      -ms-overflow-style: none; /* IE/Edge */
+      scrollbar-width: none; /* Firefox */
     }
-    .landscape-bullet h5 {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #111;
-      margin-bottom: 6px;
+    .horizontal-scroll::-webkit-scrollbar { display: none; }
+    
+    .scroll-card {
+      flex: 0 0 calc(33.333% - 16px);
+      min-width: 320px;
+      scroll-snap-align: start;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 32px;
+      transition: all 0.3s ease;
+      position: relative;
     }
-    .landscape-bullet p {
-      font-size: 13px;
-      color: #6b7280;
-      line-height: 1.55;
-      padding-left: 26px; /* indenting to align with text */
+    .scroll-card:hover {
+      border-color: #000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      transform: translateY(-8px);
+    }
+    .card-icon {
+      width: 48px; height: 48px;
+      background: #fafafa; border-radius: 8px; border: 1px solid #f0f0f0;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+      color: #000;
+    }
+    .scroll-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #000; }
+    .scroll-card p { font-size: 14px; color: #525252; line-height: 1.6; margin-bottom: 24px;}
+    .tech-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; background: #f5f5f5; border-radius: 4px; color: #525252;}
+
+    /* ─────────────────────────────────────────────
+       SECTION 2: LANDSCAPE (SKILLS)
+    ───────────────────────────────────────────── */
+    .landscape-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .list-group { display: flex; flex-direction: column; gap: 32px; }
+    .list-item {
+      padding: 24px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    .list-item:hover { border-color: #2563eb; transform: translateX(8px); box-shadow: 0 4px 20px rgba(37,99,235,0.05); }
+    .list-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;}
+    .list-item p { font-size: 13px; color: #525252; }
+    
+    .iso-graphic {
+      position: relative; width: 100%; aspect-ratio: 1; background: #fafafa; border: 1px solid #f0f0f0;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .iso-grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(#e5e5e5 1px, transparent 1px), linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+      background-size: 40px 40px; transform: perspective(500px) rotateX(60deg) rotateZ(45deg) scale(2); opacity: 0.5;
+    }
+    .iso-node {
+      position: absolute; width: 48px; height: 48px; background: #fff; border: 2px solid #000;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; z-index: 2;
+      box-shadow: 4px 4px 0 #000; transition: transform 0.3s;
+    }
+    .iso-node:hover { transform: translateY(-5px); }
+    .iso-node.main { width: 64px; height: 64px; background: #2563eb; border-color: #2563eb; color: #fff; box-shadow: 4px 4px 0 rgba(37,99,235,0.3); }
+    .iso-node:nth-child(2) { top: 20%; left: 20%; }
+    .iso-node:nth-child(3) { bottom: 20%; right: 20%; }
+    .iso-node:nth-child(4) { top: 30%; right: 25%; }
+    .iso-node:nth-child(5) { bottom: 25%; left: 25%; }
+
+    /* ─────────────────────────────────────────────
+       SECTION 3: PLATFORM TABS
+    ───────────────────────────────────────────── */
+    .badge-intro {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #525252; margin-bottom: 24px;
     }
     
-    /* isometric-style visual */
-    .isometric-visual {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 16px;
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    .tabs-wrapper {
+      margin-top: 40px; border-bottom: 1px solid #e5e5e5; display: flex; gap: 32px; overflow-x: auto;
+      scrollbar-width: none;
     }
-    .iso-grid {
-      position: absolute; inset: 0;
-      background: 
-        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
+    .tabs-wrapper::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 16px 0; font-size: 13px; font-weight: 600; color: #737373;
+      border: none; background: none; border-bottom: 2px solid transparent;
+      cursor: pointer; white-space: nowrap; transition: color 0.2s;
     }
-    .iso-blocks {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, 52px);
-      grid-template-rows: repeat(3, 52px);
-      gap: 8px;
+    .tab-btn.active { color: #000; border-bottom-color: #000; }
+    .tab-btn:hover:not(.active) { color: #000; }
+    
+    .tab-content {
+      padding: 40px 0; background: #fafafa; min-height: 200px; margin-top: 24px;
+      border: 1px solid #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center;
     }
-    .iso-block {
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .iso-block.blue { background: #eff6ff; border: 1px solid #bfdbfe; color: #2563eb; }
-    .iso-block.gray { background: #f9fafb; border: 1px solid #e5e7eb; color: #6b7280; }
-    .iso-block.highlight {
-      background: #2563eb;
-      color: #fff;
-      font-weight: bold;
-      grid-column: 2; grid-row: 2;
-      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
-    }
-    .iso-connector {
-      position: absolute;
-      bottom: 20px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 6px;
-    }
-    .iso-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #2563eb;
-      animation: pulse-dot 1.8s ease-in-out infinite;
-    }
-    .iso-dot:nth-child(2) { animation-delay: 0.3s; background: #6366f1; }
-    .iso-dot:nth-child(3) { animation-delay: 0.6s; background: #818cf8; }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: .3; transform: scale(.8); }
-      50% { opacity: 1; transform: scale(1); }
-    }
+    .tab-pane { display: none; padding: 24px; max-width: 600px; text-align: center;}
+    .tab-pane.active { display: block; animation: fadeUp 0.5s ease forwards; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-pane h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    .tab-pane p { font-size: 14px; color: #525252; margin-bottom: 24px; }
+    .link-arrow { font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; color: #000; text-decoration: underline; }
 
     /* ─────────────────────────────────────────────
-       SECTION 3 — PLATFORM (Industry-first / About)
+       SECTION 5: INSTANT SETUP (DIAGONAL)
     ───────────────────────────────────────────── */
-    .platform-section { padding: 80px 24px; }
-    .platform-inner { max-width: 1080px; margin: 0 auto; }
-    .platform-label {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; color: #6b7280;
-      margin-bottom: 16px;
+    .instant-setup {
+      position: relative; padding: 120px 24px 60px; overflow: hidden;
     }
-    .platform-label-logo {
-      width: 16px; height: 16px; background: #2563eb; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 8px; font-weight: 700;
+    .instant-bg {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, #fff 40%, #fafafa 40%); z-index: -1;
     }
-    .platform-headline {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 400;
-      line-height: 1.12;
-      max-width: 560px;
-      margin-bottom: 20px;
-      color: #0a0a0a;
+    .big-beam {
+      position: absolute; top: -100px; right: 10%; width: 400px; height: 800px;
+      background: linear-gradient(to bottom right, #2563eb, transparent);
+      transform: rotate(30deg); filter: blur(80px); opacity: 0.3; z-index: -1;
     }
-    .platform-badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: #2563eb;
-      border: 1px solid #bfdbfe;
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 32px;
+    .logos-spiral {
+      position: absolute; top: 20%; right: 10%; width: 300px; height: 300px;
     }
-    /* tabs */
-    .platform-tabs {
-      display: flex;
-      border-bottom: 1px solid #e5e7eb;
-      gap: 0;
-      margin-bottom: 0;
-      overflow-x: auto;
+    .spiral-logo {
+      position: absolute; display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 600; color: #000; background: #fff; padding: 8px 16px; border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e5e5e5;
+      animation: float 5s ease-in-out infinite;
     }
-    .platform-tabs::-webkit-scrollbar { display: none; }
-    .tab-item {
-      padding: 12px 20px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #6b7280;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: color .15s, border-color .15s;
-      white-space: nowrap;
-    }
-    .tab-item.active {
-      color: #111;
-      border-bottom-color: #111;
-    }
-    .tab-item:hover { color: #111; }
-    .platform-panel {
-      padding: 40px 0 0;
-      display: none;
-      animation: fade-in 0.3s ease-in-out;
-    }
-    @keyframes fade-in {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .platform-panel.active { display: block; }
-    .panel-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: #111;
-      margin-bottom: 10px;
-    }
-    .panel-desc {
-      font-size: 14px;
-      color: #6b7280;
-      line-height: 1.65;
-      max-width: 500px;
-      margin-bottom: 20px;
-    }
-    .panel-learn {
-      font-size: 13px;
-      font-weight: 600;
-      color: #2563eb;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .panel-learn:hover { text-decoration: underline; }
-
-    /* ─────────────────────────────────────────────
-       SECTION 4 — APPROACH (3-col cards)
-    ───────────────────────────────────────────── */
-    .approach-section { padding: 80px 24px; }
-    .approach-inner { max-width: 1080px; margin: 0 auto; }
-    .approach-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 400;
-      margin-bottom: 48px;
-      color: #0a0a0a;
-    }
-    .approach-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .approach-card {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 28px;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .approach-card:hover {
-      border-color: #bfdbfe;
-      box-shadow: 0 4px 24px rgba(37,99,235,0.07);
-    }
-    .approach-card-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #111;
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-    .approach-card-desc {
-      font-size: 13px;
-      color: #6b7280;
-      line-height: 1.65;
-      margin-bottom: 20px;
-    }
-    .approach-card-icon {
-      width: 40px; height: 40px;
-      background: #eff6ff;
-      color: #2563eb;
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    /* ─────────────────────────────────────────────
-       BLUE DIAGONAL BREAK
-    ───────────────────────────────────────────── */
-    .diagonal-break {
-      position: relative;
-      height: 380px;
-      overflow: hidden;
-      background: #fff;
-    }
-    .diagonal-blue {
-      position: absolute;
-      top: 0; right: 0;
-      width: 55%;
-      height: 100%;
-      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%);
-      background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%);
-    }
-    .diagonal-paper {
-      position: absolute;
-      top: 0; left: 0;
-      width: 52%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      padding: 0 60px;
-    }
-    /* paper visual placeholder */
-    .paper-visual {
-      width: 100%;
-      height: 240px;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      gap: 8px;
-    }
-    .paper-line { height: 10px; background: #f3f4f6; border-radius: 4px; }
-    .paper-line.short { width: 60%; }
-    .paper-line.blue { background: #bfdbfe; width: 40%; }
-    .paper-line.tiny { height: 7px; background: #f9fafb; }
-
-    /* floating integrations */
-    .diagonal-integrations {
-      position: absolute;
-      top: 50%; right: 6%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .integration-badge {
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 8px;
-      padding: 8px 14px;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .integration-badge .i-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.7);
-    }
-
-    /* ─────────────────────────────────────────────
-       SECTION 5 — INSTANT SETUP (Stack)
-    ───────────────────────────────────────────── */
-    .stack-section { padding: 80px 24px; }
-    .stack-inner { max-width: 1080px; margin: 0 auto; }
-    .stack-headline {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(30px, 4.5vw, 50px);
-      font-weight: 400;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      color: #0a0a0a;
-    }
-    .stack-sub {
-      font-size: 14px;
-      color: #6b7280;
-      margin-bottom: 40px;
-      max-width: 480px;
-    }
-    .stack-3col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border-top: 1px solid #e5e7eb;
-      border-bottom: 1px solid #e5e7eb;
-      margin-bottom: 48px;
-    }
-    .stack-col {
-      padding: 32px 24px;
-      border-right: 1px solid #e5e7eb;
-    }
-    .stack-col:last-child { border-right: none; }
-    .stack-col h4 {
-      font-size: 14px; font-weight: 600; color: #111; margin-bottom: 8px;
-    }
-    .stack-col p {
-      font-size: 13px; color: #6b7280; line-height: 1.6;
-    }
-    .stack-col .stack-icon {
-      color: #2563eb; margin-bottom: 14px; display: block;
-    }
-    /* logos row */
-    .stack-logos {
-      display: flex; gap: 40px; align-items: center; flex-wrap: wrap;
-    }
-    .stack-logo-item {
-      font-size: 13px; font-weight: 700; color: #9ca3af;
-      letter-spacing: 0.5px; text-transform: uppercase;
-    }
-
-    /* ─────────────────────────────────────────────
-       TESTIMONIAL
-    ───────────────────────────────────────────── */
-    .testimonial-section {
-      background: #fafafa;
-      border-top: 1px solid #f0f0f0;
-      padding: 60px 24px;
-    }
-    .testimonial-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      gap: 28px;
-      align-items: flex-start;
-    }
-    .testimonial-avatar {
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      background: #e5e7eb;
-      display: flex; align-items: center; justify-content: center;
-      color: #6b7280;
-      flex-shrink: 0;
-    }
-    .testimonial-quote {
-      font-size: 14px;
-      color: #374151;
-      line-height: 1.7;
-      margin-bottom: 12px;
-    }
-    .testimonial-author {
-      font-size: 13px;
-      font-weight: 600;
-      color: #111;
-    }
-    .testimonial-role {
-      font-size: 12px;
-      color: #9ca3af;
-      margin-top: 2px;
-    }
+    .sl-1 { top: 0; right: 40px; --rot: 0deg; animation-delay: 0s;}
+    .sl-2 { top: 60px; right: -20px; --rot: 0deg; animation-delay: 1s;}
+    .sl-3 { top: 130px; right: -40px; --rot: 0deg; animation-delay: 2s;}
+    .sl-4 { top: 200px; right: -20px; --rot: 0deg; animation-delay: 0.5s;}
 
     /* ─────────────────────────────────────────────
        FOOTER
     ───────────────────────────────────────────── */
-    footer {
-      background: #fff;
-      border-top: 1px solid #e5e7eb;
-      padding: 48px 24px 24px;
-    }
-    .footer-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 200px 1fr 260px;
-      gap: 48px;
-    }
-    .footer-brand .footer-logo {
-      display: flex; align-items: center; gap: 6px;
-      font-weight: 700; font-size: 15px; margin-bottom: 12px;
-    }
-    .footer-logo-icon {
-      width: 20px; height: 20px; background: #2563eb; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 10px; font-weight: 700;
-    }
-    .footer-tagline { font-size: 13px; color: #6b7280; line-height: 1.55; margin-bottom: 20px; }
-    .footer-socials { display: flex; gap: 12px; }
-    .footer-social {
-      width: 32px; height: 32px;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      color: #6b7280;
-      transition: border-color .15s, color .15s;
-    }
-    .footer-social:hover { border-color: #9ca3af; color: #111; }
+    .footer-top { padding: 60px 24px; border-bottom: 1px solid #e5e5e5; }
+    .footer-grid { display: grid; grid-template-columns: 300px 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; }
+    .footer-brand p { font-size: 13px; color: #525252; margin: 16px 0; }
+    .social-icons { display: flex; gap: 12px; }
+    .social-icons a { color: #000; transition: transform 0.2s; display: inline-block;}
+    .social-icons a:hover { transform: translateY(-3px); }
+    
+    .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .footer-col h5 { font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a { font-size: 13px; color: #525252; transition: color 0.2s;}
+    .footer-col ul li a:hover { color: #000; text-decoration: underline; }
+    .footer-bottom { padding: 24px; text-align: center; font-size: 12px; color: #737373; background: #fafafa; }
 
-    .footer-links-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-    .footer-col h6 {
-      font-size: 12px; font-weight: 700; color: #111;
-      letter-spacing: 0.5px; margin-bottom: 14px; text-transform: uppercase;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .footer-col ul li a { font-size: 13px; color: #6b7280; transition: color .15s; }
-    .footer-col ul li a:hover { color: #111; }
-
-    .footer-newsletter h6 {
-      font-size: 13px; font-weight: 600; color: #111; margin-bottom: 6px;
-    }
-    .footer-newsletter p { font-size: 12px; color: #6b7280; margin-bottom: 14px; line-height: 1.5; }
-    .newsletter-form { display: flex; gap: 8px; }
-    .newsletter-input {
-      flex: 1; border: 1px solid #e5e7eb; border-radius: 6px; padding: 9px 12px;
-      font-size: 13px; font-family: inherit; outline: none; transition: border-color .15s;
-    }
-    .newsletter-input:focus { border-color: #2563eb; }
-    .newsletter-btn {
-      background: #2563eb; color: #fff; border: none; border-radius: 6px;
-      padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
-      font-family: inherit; transition: background .15s;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .newsletter-btn:hover { background: #1d4ed8; }
-    .newsletter-note { font-size: 11px; color: #9ca3af; margin-top: 10px; line-height: 1.4; }
-
-    .footer-bottom {
-      max-width: 1080px; margin: 32px auto 0; padding-top: 20px;
-      border-top: 1px solid #f0f0f0; display: flex; justify-content: space-between;
-      align-items: center; font-size: 11px; color: #9ca3af; gap: 16px; flex-wrap: wrap;
-    }
-    .footer-bottom-links { display: flex; gap: 16px; }
-    .footer-bottom-links a { color: #9ca3af; transition: color .15s; }
-    .footer-bottom-links a:hover { color: #374151; }
-
-    /* ─────────────────────────────────────────────
-       RESPONSIVE
-    ───────────────────────────────────────────── */
+    /* Responsive */
     @media (max-width: 900px) {
-      .features-3col { grid-template-columns: 1fr; }
-      .feature-col { border-right: none; border-bottom: 1px solid #e5e7eb; }
-      .feature-col:last-child { border-bottom: none; }
-      .landscape-inner { grid-template-columns: 1fr; gap: 40px; }
-      .approach-grid { grid-template-columns: 1fr; }
-      .stack-3col { grid-template-columns: 1fr; }
-      .stack-col { border-right: none; border-bottom: 1px solid #e5e7eb; }
-      .stack-col:last-child { border-bottom: none; }
-      .footer-inner { grid-template-columns: 1fr; }
-      .footer-links-grid { grid-template-columns: repeat(2, 1fr); }
-      .navbar-links { display: none; }
-      .products-row { flex-direction: column; align-items: center; gap: 32px; }
-      .product-illustration.center { transform: scale(1); }
-      .diagonal-blue { width: 45%; }
-      .diagonal-paper { width: 48%; padding: 0 32px; }
-      .diagonal-integrations { right: 2%; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .scroll-card { flex: 0 0 calc(85vw - 16px); } /* Larger cards on mobile */
+      .landscape-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-links { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .logos-spiral { display: none; }
+      .hero-text h1 { font-size: 40px; }
     }
-    @media (max-width: 600px) {
-      .hero { min-height: 420px; padding: 60px 20px 40px; }
-      .hero-beam { width: 320px; height: 320px; }
-      .hero-dot { display: none; }
-      .diagonal-break { height: 500px; }
-      .diagonal-blue { width: 100%; clip-path: polygon(0 45%, 100% 30%, 100% 100%, 0% 100%); }
-      .diagonal-paper { width: 100%; padding: 20px; top: 0; height: 46%; align-items: center; }
-      .diagonal-integrations { position: static; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 20px; gap: 8px; }
-      .footer-links-grid { grid-template-columns: 1fr 1fr; }
-      .newsletter-form { flex-direction: column; }
-    }
-
-    /* scroll animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .5s ease, transform .5s ease;
-    }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    .reveal-delay-1 { transition-delay: .1s; }
-    .reveal-delay-2 { transition-delay: .2s; }
-    .reveal-delay-3 { transition-delay: .3s; }
   </style>
 </head>
 <body>
 
-<nav class="navbar">
-  <div class="navbar-logo">
-    <div class="navbar-logo-icon">FR</div>
-    fatah.dev
-  </div>
-  <ul class="navbar-links">
-    <li><a href="#projects">Projects <i data-lucide="chevron-down" width="12" height="12" class="chevron"></i></a></li>
-    <li><a href="#skills">Skills <i data-lucide="chevron-down" width="12" height="12" class="chevron"></i></a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="https://wa.me/6287786434080" target="_blank" class="navbar-cta">Hire Me <i data-lucide="arrow-right" width="14" height="14"></i></a>
-</nav>
-
-<section class="hero">
-  <div class="hero-beam"></div>
-  <div class="hero-lines">
-    <svg viewBox="0 0 260 260" fill="none">
-      <line x1="0" y1="80" x2="220" y2="10" stroke="#1a1a1a" stroke-width="1"/>
-      <line x1="0" y1="110" x2="200" y2="30" stroke="#1a1a1a" stroke-width="0.7"/>
-      <line x1="0" y1="135" x2="180" y2="50" stroke="#d1d5db" stroke-width="0.7"/>
-      <circle cx="40" cy="72" r="5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-      <circle cx="80" cy="58" r="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-      <circle cx="130" cy="40" r="5" fill="#1a1a1a"/>
-      <text x="20" y="68" font-family="Inter" font-size="7" fill="#6b7280">A</text>
-      <text x="60" y="54" font-family="Inter" font-size="7" fill="#6b7280">B</text>
-      <text x="110" y="36" font-family="Inter" font-size="7" fill="#6b7280">C</text>
-    </svg>
-  </div>
-  
-  <div class="hero-dot d4"><i data-lucide="settings" width="16" height="16"></i></div>
-  <div class="hero-dot d5"><i data-lucide="package" width="16" height="16"></i></div>
-  <div class="hero-dot d6"><i data-lucide="link-2" width="16" height="16"></i></div>
-
-  <div class="hero-content">
-    <h1 class="hero-headline">
-      Building Developer Tools.<br>Everywhere.
-    </h1>
-    <p class="hero-sub">APIs, WhatsApp bots, web platforms, and automation systems — deployed across cloud and self-hosted environments.</p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn-blue">See My Work <i data-lucide="arrow-right" width="16" height="16"></i></a>
-      <a href="#contact" class="btn-outline">Get In Touch</a>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="brand">
+        <div class="brand-icon">FR</div>
+        fatah.dev
+      </div>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects <i data-lucide="chevron-down"></i></a></li>
+        <li><a href="#platform">Platform <i data-lucide="chevron-down"></i></a></li>
+        <li><a href="#approach">Approach <i data-lucide="chevron-down"></i></a></li>
+      </ul>
     </div>
-  </div>
-</section>
+    <a href="https://wa.me/6287786434080" target="_blank" class="btn-black">
+      Hire Me
+    </a>
+  </nav>
 
-<div class="brands-strip">
-  <div class="brands-inner">
-    <p class="brands-label">Technologies I work with</p>
-    <div class="brands-logos">
-      <span class="brand-logo">Node.js</span>
-      <span class="brand-logo">React</span>
-      <span class="brand-logo">Supabase</span>
-      <span class="brand-logo">Vercel</span>
-      <span class="brand-logo">Baileys</span>
-    </div>
-  </div>
-</div>
-
-<section id="projects">
-  <div class="section-wrap section-center">
-    <p class="section-eyebrow reveal">Selected Work</p>
-    <h2 class="section-title reveal">My Live Projects</h2>
-    <p class="section-sub reveal">APIs, community platforms, and bots — each built to solve a real problem.</p>
-
-    <div class="products-row reveal">
-      <div class="product-illustration ryoapi">
-        <div class="illus-box">
-          <div class="terminal-grid"></div>
-          <span class="terminal-text">API</span>
-        </div>
-        <span class="illus-label">RyoAPI Docs</span>
-      </div>
-      <div class="product-illustration menfess center">
-        <div class="illus-box">
-          <i data-lucide="message-square-quote" width="48" height="48" color="#3b82f6"></i>
-        </div>
-        <span class="illus-label">Campus Menfess</span>
-      </div>
-      <div class="product-illustration ryobot">
-        <div class="illus-box">
-          <i data-lucide="bot" width="48" height="48" color="#22c55e" style="filter:drop-shadow(0 0 12px rgba(34,197,94,.4));"></i>
-        </div>
-        <span class="illus-label">RyoAI WhatsApp Bot</span>
-      </div>
+  <!-- HERO -->
+  <section class="hero reveal">
+    <div class="hero-text reveal delay-100">
+      <h1>Building Developer Tools. Everywhere.</h1>
+      <p>Secure APIs, WhatsApp Bots, Platforms, and Serverless Architecture Across Cloud and On-Premise environments.</p>
     </div>
 
-    <div class="features-3col">
-      <div class="feature-col reveal">
-        <div class="feature-icon"><i data-lucide="radio" width="16" height="16"></i></div>
-        <h4><a href="https://ryodev.my.id" target="_blank" rel="noopener" style="color:inherit;">RyoAPI Documentation</a></h4>
-        <p>Custom API gateway and docs hub powering media tools, AI integrations, and utilities used across the bot ecosystem. Visit: <a href="https://ryodev.my.id" target="_blank" style="color:#2563eb;">ryodev.my.id</a></p>
-      </div>
-      <div class="feature-col reveal reveal-delay-1">
-        <div class="feature-icon"><i data-lucide="message-circle" width="16" height="16"></i></div>
-        <h4><a href="https://menfesspnc.vercel.app" target="_blank" rel="noopener" style="color:inherit;">Campus Menfess — PNC</a></h4>
-        <p>Anonymous confession &amp; song request platform for Politeknik Negeri Cilacap students, built with Supabase and Deezer API. <a href="https://menfesspnc.vercel.app" target="_blank" style="color:#2563eb;">menfesspnc.vercel.app</a></p>
-      </div>
-      <div class="feature-col reveal reveal-delay-2">
-        <div class="feature-icon"><i data-lucide="bot" width="16" height="16"></i></div>
-        <h4><a href="https://wa.me/6287786434080" target="_blank" rel="noopener" style="color:inherit;">RyoAI WhatsApp Bot</a></h4>
-        <p>Feature-rich WhatsApp bot with 379+ plugins — sticker maker, downloader, AI chat, games, and leveling system on Baileys. <a href="https://wa.me/6287786434080" target="_blank" style="color:#2563eb;">Chat now</a></p>
+    <div class="hero-graphic reveal delay-200">
+      <div class="beam-dark"></div>
+      <div class="beam-blue"></div>
+      
+      <!-- Floating Badges -->
+      <div class="floating-badge fb-1"><i class="devicon-nodejs-plain"></i></div>
+      <div class="floating-badge fb-2"><i class="devicon-react-original"></i></div>
+      <div class="floating-badge fb-3"><i class="devicon-nextjs-plain"></i></div>
+      <div class="floating-badge fb-4"><i data-lucide="database" width="16"></i></div>
+      <div class="floating-badge fb-5"><i data-lucide="zap" width="16"></i></div>
+      <div class="floating-badge fb-6"><i class="devicon-supabase-plain"></i></div>
+
+      <!-- Center Logo Hub -->
+      <div class="hub-center">
+        <div class="brand-icon">FR</div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="landscape-section" id="skills">
-  <div class="landscape-inner">
-    <div>
-      <h2 class="landscape-title reveal">The Modern Dev<br>Stack Is</h2>
-      <div class="landscape-bullets">
-        <div class="landscape-bullet reveal">
-          <h5><i data-lucide="zap" width="16" height="16" color="#2563eb"></i> Backend-First</h5>
-          <p>Node.js and ES modules as the primary runtime — APIs, bots, and server-side logic all live here.</p>
+  <!-- TRUSTED BY / TECH STACK -->
+  <div class="trusted-strip reveal">
+    <p class="trusted-label">Technologies integrated & deployed</p>
+    <div class="trusted-logos">
+      <div class="t-logo"><i class="devicon-nodejs-plain"></i> Node.js</div>
+      <div class="t-logo"><i class="devicon-react-original"></i> React</div>
+      <div class="t-logo"><i class="devicon-supabase-plain"></i> Supabase</div>
+      <div class="t-logo"><i class="devicon-vercel-original"></i> Vercel</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: PROJECTS (Interactive Carousel) -->
+  <section id="projects" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="badge-intro">
+            <div class="brand-icon" style="width:16px;height:16px;font-size:8px;">FR</div>
+            Selected Works
+          </div>
+          <h2 class="section-title" style="margin-bottom: 0;">Showcasing Live Projects</h2>
         </div>
-        <div class="landscape-bullet reveal reveal-delay-1">
-          <h5><i data-lucide="database" width="16" height="16" color="#2563eb"></i> Serverless by Default</h5>
-          <p>Supabase for realtime database, Vercel for deployments — zero infra overhead, instant scale.</p>
+        
+        <!-- Custom Carousel Arrows -->
+        <div class="nav-arrows">
+          <button class="arrow-btn" onclick="scrollContainer('proj-scroll', -400)"><i data-lucide="arrow-left" width="20"></i></button>
+          <button class="arrow-btn" onclick="scrollContainer('proj-scroll', 400)"><i data-lucide="arrow-right" width="20"></i></button>
         </div>
-        <div class="landscape-bullet reveal reveal-delay-2">
-          <h5><i data-lucide="brain-circuit" width="16" height="16" color="#2563eb"></i> AI-Integrated</h5>
-          <p>Groq and Anthropic APIs wired into bots and web apps for intelligent, context-aware responses.</p>
+      </div>
+
+      <!-- Horizontal Scroll Area -->
+      <div class="horizontal-scroll reveal delay-100" id="proj-scroll">
+        <!-- Card 1 -->
+        <div class="scroll-card">
+          <div class="card-icon"><i data-lucide="server" width="24"></i></div>
+          <h3>RyoAPI Documentation</h3>
+          <p>Custom API gateway and docs hub powering media tools, AI integrations, and utilities used across the bot ecosystem.</p>
+          <div class="tech-badges">
+            <span class="badge">Node.js</span>
+            <span class="badge">RESTful API</span>
+            <span class="badge">Gateway</span>
+          </div>
         </div>
-        <div class="landscape-bullet reveal reveal-delay-3">
-          <h5><i data-lucide="wrench" width="16" height="16" color="#2563eb"></i> Plugin-Driven Architecture</h5>
-          <p>379+ hot-swappable bot plugins and modular web components — built for long-term maintainability.</p>
+        <!-- Card 2 -->
+        <div class="scroll-card">
+          <div class="card-icon" style="color: #2563eb;"><i data-lucide="bot" width="24"></i></div>
+          <h3>RyoAI WhatsApp Bot</h3>
+          <p>Feature-rich WhatsApp bot with 379+ plugins. Constrain operations to approved scopes and enforce rate limits effectively.</p>
+          <div class="tech-badges">
+            <span class="badge">Baileys</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">AI API</span>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="scroll-card">
+          <div class="card-icon"><i data-lucide="message-square" width="24"></i></div>
+          <h3>Campus Menfess PNC</h3>
+          <p>Anonymous confession & song request platform for Politeknik Negeri Cilacap students, built with robust real-time database.</p>
+          <div class="tech-badges">
+            <span class="badge">React</span>
+            <span class="badge">Supabase</span>
+            <span class="badge">Vercel</span>
+          </div>
+        </div>
+        <!-- Card 4 (Added for scroll demo) -->
+        <div class="scroll-card">
+          <div class="card-icon"><i data-lucide="shield" width="24"></i></div>
+          <h3>Secure Data Pipeline</h3>
+          <p>Architected internal automation scripts for fetching and cleaning data pipelines with zero downtime and strict logging.</p>
+          <div class="tech-badges">
+            <span class="badge">Automation</span>
+            <span class="badge">Cron</span>
+            <span class="badge">Node.js</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LANDSCAPE (SKILLS) -->
+  <section class="section-pad">
+    <div class="container landscape-grid">
+      <div class="reveal">
+        <h2 class="section-title">The Modern Dev Landscape is</h2>
+        <div class="list-group">
+          <div class="list-item">
+            <h4><i data-lucide="zap" width="18" color="#2563eb"></i> Backend-First</h4>
+            <p>Node.js and ES modules as the primary runtime. Holds critical logic and automated processes securely.</p>
+          </div>
+          <div class="list-item">
+            <h4><i data-lucide="cloud" width="18" color="#2563eb"></i> Serverless by Default</h4>
+            <p>Outpacing traditional hosting. Real-time databases and edge deployments compounding the growth curve.</p>
+          </div>
+          <div class="list-item">
+            <h4><i data-lucide="brain-circuit" width="18" color="#2563eb"></i> AI-Integrated</h4>
+            <p>Connects to LLM APIs across environments for contextualized, intelligent automated responses.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Isometric Graphic Area -->
+      <div class="iso-graphic reveal delay-200">
+        <div class="iso-grid-bg"></div>
+        <div class="iso-node main"><i data-lucide="code-2" width="32"></i></div>
+        <div class="iso-node"><i class="devicon-react-original colored"></i></div>
+        <div class="iso-node"><i class="devicon-nodejs-plain colored"></i></div>
+        <div class="iso-node"><i data-lucide="database"></i></div>
+        <div class="iso-node"><i data-lucide="terminal"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: APPROACH (Interactive Carousel) -->
+  <section id="approach" class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title" style="margin-bottom: 0;">The Development Approach</h2>
+        <div class="nav-arrows">
+          <button class="arrow-btn" onclick="scrollContainer('appr-scroll', -400)"><i data-lucide="arrow-left" width="20"></i></button>
+          <button class="arrow-btn" onclick="scrollContainer('appr-scroll', 400)"><i data-lucide="arrow-right" width="20"></i></button>
+        </div>
+      </div>
+      
+      <div class="horizontal-scroll reveal delay-100" id="appr-scroll">
+        <div class="scroll-card">
+          <div class="card-icon"><i data-lucide="workflow" width="24"></i></div>
+          <h3>Automated Workflows</h3>
+          <p>My workflows automate deployment tasks, ensuring swift responses to client needs. Custom triggers handle scenarios like database updates and bot reloading.</p>
+        </div>
+        <div class="scroll-card">
+          <div class="card-icon"><i data-lucide="blocks" width="24"></i></div>
+          <h3>Modular Architecture</h3>
+          <p>Modular design enables you to comprehend the full extent of usage, interactions, and access of all your plugins - intuitively, simply, and with ease.</p>
+        </div>
+        <div class="scroll-card">
+          <div class="card-icon"><i data-lucide="unlock" width="24"></i></div>
+          <h3>Open Source Foundation</h3>
+          <p>Open source foundation enables you to fortify your codebase by proactively applying best practice policies, without being dependent on endless IT teams.</p>
+        </div>
+        <div class="scroll-card">
+          <div class="card-icon"><i data-lucide="zap-fast" width="24"></i></div>
+          <h3>Rapid Iteration</h3>
+          <p>Built for speed and reliability. Continuous integration allows for shipping new features to production within minutes of code review completion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INSTANT SETUP (DIAGONAL STYLE) -->
+  <section class="instant-setup">
+    <div class="instant-bg"></div>
+    <div class="big-beam"></div>
+    
+    <div class="container reveal">
+      <h2 class="section-title" style="font-size: clamp(40px, 5vw, 64px); max-width: 500px; margin-bottom: 32px;">Instant Setup,<br>Immediate Impact</h2>
+      <a href="https://wa.me/6287786434080" target="_blank" class="btn-black" style="margin-bottom: 80px;">
+        Chat on WhatsApp <i data-lucide="arrow-right" width="14"></i>
+      </a>
+
+      <!-- Floating Stack Logos -->
+      <div class="logos-spiral">
+        <div class="spiral-logo sl-1"><i class="devicon-nodejs-plain colored"></i> Node.js</div>
+        <div class="spiral-logo sl-2"><i class="devicon-supabase-plain colored"></i> Supabase</div>
+        <div class="spiral-logo sl-3"><i class="devicon-react-original colored"></i> React</div>
+        <div class="spiral-logo sl-4"><i class="devicon-vercel-original"></i> Vercel</div>
+      </div>
+
+      <div class="horizontal-scroll reveal delay-200">
+        <div class="scroll-card" style="min-width: 280px; box-shadow: none;">
+          <h3>One-Click Deployment</h3>
+          <p>Connect to all your terrains and environments: integrate any CSP, app, and pipeline with a single click and zero friction.</p>
+        </div>
+        <div class="scroll-card" style="min-width: 280px; box-shadow: none;">
+          <h3>Zero-Time to Value</h3>
+          <p>Immediate Time-to-Value onboarding and mapping of all your repositories. Get actionable insights at your fingertips.</p>
+        </div>
+        <div class="scroll-card" style="min-width: 280px; box-shadow: none;">
+          <h3>Your Platform Secured</h3>
+          <p>Our zero-friction architecture keeps your data within your network, while robust processes ensure agility and peak performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-grid">
+        <div class="footer-brand reveal">
+          <div class="brand">
+            <div class="brand-icon">FR</div>
+            fatah.dev
+          </div>
+          <p>Securing the Backbone<br>of Modern Web & Bot Development</p>
+          <a href="https://wa.me/6287786434080" target="_blank" class="btn-outline" style="margin-bottom: 24px;">Hire Me <i data-lucide="arrow-right" width="14"></i></a>
+          <div class="social-icons">
+            <a href="https://wa.me/6287786434080" target="_blank"><i data-lucide="message-circle" width="18"></i></a>
+            <a href="https://ryodev.my.id" target="_blank"><i data-lucide="globe" width="18"></i></a>
+            <a href="#"><i data-lucide="github" width="18"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links reveal delay-100">
+          <div class="footer-col">
+            <h5>Platform</h5>
+            <ul>
+              <li><a href="#">Platform Overview</a></li>
+              <li><a href="#">Visibility</a></li>
+              <li><a href="#">Lifecycle Management</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Resources</h5>
+            <ul>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">API Documentation</a></li>
+              <li><a href="#">Menfess Campus</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Top content</h5>
+            <ul>
+              <li><a href="#">WhatsApp Bot Architecture</a></li>
+              <li><a href="#">Identity-First Security</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
     
-    <div class="isometric-visual reveal">
-      <div class="iso-grid"></div>
-      <div class="iso-blocks">
-        <div class="iso-block gray"><i data-lucide="atom" width="22" height="22"></i></div>
-        <div class="iso-block blue"><i data-lucide="database" width="22" height="22"></i></div>
-        <div class="iso-block gray"><i data-lucide="rocket" width="22" height="22"></i></div>
-        <div class="iso-block blue"><i data-lucide="zap" width="22" height="22"></i></div>
-        <div class="iso-block highlight">FR</div>
-        <div class="iso-block blue"><i data-lucide="brain-circuit" width="22" height="22"></i></div>
-        <div class="iso-block gray"><i data-lucide="wrench" width="22" height="22"></i></div>
-        <div class="iso-block blue"><i data-lucide="radio" width="22" height="22"></i></div>
-        <div class="iso-block gray"><i data-lucide="bot" width="22" height="22"></i></div>
-      </div>
-      <div class="iso-connector">
-        <div class="iso-dot"></div>
-        <div class="iso-dot"></div>
-        <div class="iso-dot"></div>
-      </div>
+    <div class="footer-bottom">
+      <p>Terms of Use &nbsp;&nbsp; Privacy Policy &nbsp;&nbsp; © 2026 Fatah Rachmat</p>
     </div>
-  </div>
-</div>
+  </footer>
 
-<section class="platform-section" id="about">
-  <div class="platform-inner">
-    <div class="platform-label reveal">
-      <div class="platform-label-logo">FR</div>
-      Fatah Rachmat · RyooDev
-    </div>
-    <h2 class="platform-headline reveal">
-      Full-Stack Developer &amp; Bot Engineer, Based in Indonesia
-    </h2>
-    <div class="platform-badge reveal">OPEN TO WORK</div>
+  <script>
+    // 1. Inisialisasi Icon Lucide
+    lucide.createIcons();
 
-    <div class="platform-tabs" role="tablist">
-      <div class="tab-item active" data-tab="0" role="tab">Web Development</div>
-      <div class="tab-item" data-tab="1" role="tab">Bot Engineering</div>
-      <div class="tab-item" data-tab="2" role="tab">API Design</div>
-      <div class="tab-item" data-tab="3" role="tab">AI Integration</div>
-      <div class="tab-item" data-tab="4" role="tab">Open Source</div>
-    </div>
+    // 2. Tab Switching Logic (Jika masih digunakan)
+    function switchTab(tabIndex) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+      document.querySelectorAll('.tab-btn')[tabIndex - 1].classList.add('active');
+      document.getElementById('tab-' + tabIndex).classList.add('active');
+    }
 
-    <div class="platform-panel active" data-panel="0">
-      <p class="panel-title">Get the Full Stack</p>
-      <p class="panel-desc">React, Next.js, and Supabase — from landing pages to full-featured web apps with realtime data, auth, and serverless functions deployed on Vercel.</p>
-      <a href="#contact" class="panel-learn">Start a Project <i data-lucide="arrow-right" width="14" height="14"></i></a>
-    </div>
-    <div class="platform-panel" data-panel="1">
-      <p class="panel-title">WhatsApp Bot Platform</p>
-      <p class="panel-desc">Aethrix Bot / RyoAI — 379+ plugins built on Baileys framework with Node.js. Stickers, downloaders, games, group management, EXP leveling, and AI chat.</p>
-      <a href="https://wa.me/6287786434080" target="_blank" class="panel-learn">Try the Bot <i data-lucide="arrow-right" width="14" height="14"></i></a>
-    </div>
-    <div class="platform-panel" data-panel="2">
-      <p class="panel-title">REST API Architecture</p>
-      <p class="panel-desc">Clean endpoint design, rate limiting, documentation, and multi-platform integrations — from social media scrapers to AI-powered data pipelines.</p>
-      <a href="https://ryodev.my.id" target="_blank" class="panel-learn">Browse the API <i data-lucide="arrow-right" width="14" height="14"></i></a>
-    </div>
-    <div class="platform-panel" data-panel="3">
-      <p class="panel-title">AI-Powered Features</p>
-      <p class="panel-desc">Groq and Anthropic API integration for chatbots, content generation, and smart recommendations — shipped in production apps and bots.</p>
-      <a href="#contact" class="panel-learn">Let's Build <i data-lucide="arrow-right" width="14" height="14"></i></a>
-    </div>
-    <div class="platform-panel" data-panel="4">
-      <p class="panel-title">Community Tools</p>
-      <p class="panel-desc">Campus Menfess for PNC students, Jomok Wiki, and other community-first projects — built open and shipped fast.</p>
-      <a href="https://menfesspnc.vercel.app" target="_blank" class="panel-learn">See Menfess PNC <i data-lucide="arrow-right" width="14" height="14"></i></a>
-    </div>
-  </div>
-</section>
+    // 3. Scroll Horizontal Container Logic
+    // Fungsi ini menangani klik tombol Prev/Next pada carousel
+    function scrollContainer(containerId, scrollAmount) {
+      const container = document.getElementById(containerId);
+      container.scrollBy({
+        left: scrollAmount,
+        behavior: 'smooth'
+      });
+    }
 
-<section class="approach-section">
-  <div class="approach-inner">
-    <h2 class="approach-title reveal">The Way I Build</h2>
-    <div class="approach-grid">
-      <div class="approach-card reveal">
-        <div class="approach-card-icon"><i data-lucide="rocket" width="20" height="20"></i></div>
-        <h3 class="approach-card-title" style="margin-top:16px;">Ship Fast, Iterate Faster</h3>
-        <p class="approach-card-desc">Prototype to production in days. Vercel and Supabase mean zero DevOps friction — push and it's live. Aethrix Bot went from idea to 379 plugins through rapid iteration.</p>
-        <div style="font-size:18px; color:#e5e7eb;">—</div>
-      </div>
-      <div class="approach-card reveal reveal-delay-1">
-        <div class="approach-card-icon"><i data-lucide="blocks" width="20" height="20"></i></div>
-        <h3 class="approach-card-title" style="margin-top:16px;">Modular by Design</h3>
-        <p class="approach-card-desc">Every feature is a plugin. Every API endpoint is isolated. Every component is reusable. Maintenance stays simple even at scale.</p>
-        <div style="font-size:18px; color:#e5e7eb;">—</div>
-      </div>
-      <div class="approach-card reveal reveal-delay-2">
-        <div class="approach-card-icon"><i data-lucide="users" width="20" height="20"></i></div>
-        <h3 class="approach-card-title" style="margin-top:16px;">Built for Real Communities</h3>
-        <p class="approach-card-desc">From PNC students using Menfess daily to group chat members running bot commands — I build tools people actually need, not showcase demos.</p>
-        <div style="font-size:18px; color:#e5e7eb;">—</div>
-      </div>
-    </div>
-  </div>
-</section>
+    // 4. Scroll Reveal Animation Logic (Intersection Observer)
+    // Fungsi ini membuat elemen "muncul" (fade up) saat terlihat di layar
+    document.addEventListener("DOMContentLoaded", () => {
+      const reveals = document.querySelectorAll('.reveal');
+      
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target); // Animasi hanya berjalan 1x saat pertama dilihat
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.15 // Elemen akan muncul ketika 15% bagiannya sudah masuk layar
+      });
 
-<div class="diagonal-break">
-  <div class="diagonal-blue"></div>
-  <div class="diagonal-paper">
-    <div class="paper-visual">
-      <div class="paper-line blue"></div>
-      <div class="paper-line short"></div>
-      <div class="paper-line tiny"></div>
-      <div class="paper-line tiny short"></div>
-      <div style="margin-top:8px; display:flex; gap:6px;">
-        <div style="width:60px;height:36px;background:#eff6ff;border-radius:4px;border:1px solid #bfdbfe;"></div>
-        <div style="width:80px;height:36px;background:#f3f4f6;border-radius:4px;"></div>
-      </div>
-      <div style="margin-top:auto; display:flex; gap:4px;">
-        <div class="paper-line tiny" style="width:30%;"></div>
-        <div class="paper-line tiny" style="width:20%;"></div>
-      </div>
-    </div>
-  </div>
-  <div class="diagonal-integrations">
-    <div class="integration-badge"><span class="i-dot"></span>Node.js</div>
-    <div class="integration-badge"><span class="i-dot"></span>Supabase</div>
-    <div class="integration-badge"><span class="i-dot"></span>Vercel</div>
-    <div class="integration-badge"><span class="i-dot"></span>Baileys</div>
-    <div class="integration-badge"><span class="i-dot"></span>Anthropic API</div>
-  </div>
-</div>
-
-<section class="stack-section" id="contact">
-  <div class="stack-inner">
-    <h2 class="stack-headline reveal">
-      One Message,<br>Immediate Start.
-    </h2>
-    <p class="stack-sub reveal">No lengthy proposals. Just tell me what you need and we'll figure out the rest. Fast turnaround, clean code, real results.</p>
-    <a href="https://wa.me/6287786434080" target="_blank" class="btn-blue reveal" style="display:inline-flex;margin-bottom:48px;">Chat on WhatsApp <i data-lucide="arrow-right" width="16" height="16"></i></a>
-
-    <div class="stack-3col">
-      <div class="stack-col reveal">
-        <span class="stack-icon"><i data-lucide="zap" width="24" height="24"></i></span>
-        <h4>Fast Delivery</h4>
-        <p>MVPs in days, full features in weeks. No time wasted on endless planning or unnecessary meetings.</p>
-      </div>
-      <div class="stack-col reveal reveal-delay-1">
-        <span class="stack-icon"><i data-lucide="book-open" width="24" height="24"></i></span>
-        <h4>Clean, Documented Code</h4>
-        <p>Every project comes with readable code and documentation. You own it, you understand it, you can extend it.</p>
-      </div>
-      <div class="stack-col reveal reveal-delay-2">
-        <span class="stack-icon"><i data-lucide="shield-check" width="24" height="24"></i></span>
-        <h4>Production Ready</h4>
-        <p>Not a demo — a deployed, tested product. From ryodev.my.id to Aethrix Bot, everything ships live.</p>
-      </div>
-    </div>
-
-    <div class="stack-logos">
-      <span class="stack-logo-item">PNC</span>
-      <span class="stack-logo-item">RyoAPI</span>
-      <span class="stack-logo-item">Aethrix MD</span>
-    </div>
-  </div>
-</section>
-
-<div class="testimonial-section">
-  <div class="testimonial-inner">
-    <div class="testimonial-avatar">
-      <i data-lucide="user" width="24" height="24"></i>
-    </div>
-    <div class="testimonial-body">
-      <p class="testimonial-quote">
-        "Fatah has built an impressive set of tools that fill a critical need — from community platforms for students to a WhatsApp bot ecosystem that thousands of users run daily. The architecture is modular, the code is clean, and the delivery is fast."
-      </p>
-      <div class="testimonial-author">Fatah Rachmat</div>
-      <div class="testimonial-role">Full Stack Developer · Bot Engineer · Bandung, Indonesia</div>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-logo">
-        <div class="footer-logo-icon">FR</div>
-        fatah.dev
-      </div>
-      <p class="footer-tagline">Full Stack Developer &amp; Bot Engineer building tools people actually use.</p>
-      <div class="footer-socials">
-        <a href="https://wa.me/6287786434080" target="_blank" class="footer-social" title="WhatsApp"><i data-lucide="message-circle" width="16" height="16"></i></a>
-        <a href="https://ryodev.my.id" target="_blank" class="footer-social" title="API"><i data-lucide="link" width="16" height="16"></i></a>
-        <a href="https://menfesspnc.vercel.app" target="_blank" class="footer-social" title="Menfess"><i data-lucide="map-pin" width="16" height="16"></i></a>
-      </div>
-    </div>
-
-    <div class="footer-links-grid">
-      <div class="footer-col">
-        <h6>Projects</h6>
-        <ul>
-          <li><a href="https://ryodev.my.id" target="_blank">RyoAPI Docs</a></li>
-          <li><a href="https://menfesspnc.vercel.app" target="_blank">Campus Menfess</a></li>
-          <li><a href="https://wa.me/6287786434080" target="_blank">RyoAI Bot</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h6>Stack</h6>
-        <ul>
-          <li><a href="#">Node.js</a></li>
-          <li><a href="#">React</a></li>
-          <li><a href="#">Supabase</a></li>
-          <li><a href="#">Baileys</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h6>About</h6>
-        <ul>
-          <li><a href="#">RyooDev</a></li>
-          <li><a href="#">Aethrix MD</a></li>
-          <li><a href="#">PNC Projects</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h6>Contact</h6>
-        <ul>
-          <li><a href="https://wa.me/6287786434080" target="_blank">WhatsApp</a></li>
-          <li><a href="#">GitHub</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-newsletter">
-      <h6>Stay Updated</h6>
-      <p>Get notified when new projects or tools drop. No spam, ever.</p>
-      <div class="newsletter-form">
-        <input class="newsletter-input" type="email" placeholder="your@email.com" />
-        <button class="newsletter-btn"><i data-lucide="arrow-right" width="16" height="16"></i></button>
-      </div>
-      <p class="newsletter-note">By subscribing you agree to receive updates about Fatah's projects. Unsubscribe anytime.</p>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <span>© 2026 Fatah Rachmat · RyooDev</span>
-    <div class="footer-bottom-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms</a>
-      <a href="#">GitHub</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // ── Render Icon Lucide ─────────────────────────
-  lucide.createIcons();
-
-  // ── Scroll reveal ──────────────────────────────
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
+      reveals.forEach(reveal => {
+        revealObserver.observe(reveal);
+      });
     });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // ── Platform tabs ──────────────────────────────
-  const tabs = document.querySelectorAll('.tab-item');
-  const panels = document.querySelectorAll('.platform-panel');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const idx = tab.dataset.tab;
-      tabs.forEach(t => t.classList.remove('active'));
-      panels.forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      document.querySelector(`.platform-panel[data-panel="${idx}"]`).classList.add('active');
-    });
-  });
-</script>
+  </script>
 </body>
 </html>
