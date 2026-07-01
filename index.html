@@ -5,396 +5,212 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fatah Rachmat Subekti — Software Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FAFAF9;
-    --ink:#14171A;
-    --muted:#676D76;
-    --line:#E4E4E1;
-    --accent:#3F6F52;
-    --accent-soft:#EAF1EC;
-    --card:#FFFFFF;
+    --primary:#0A0A0A;
+    --secondary:#FAFAFA;
+    --tertiary:#D4D4D8;
+    --surface-base:#FAFAFA;
+    --surface-inverse:#0A0A0A;
+    --border-soft:#E5E5E5;
+    --border-hover:#A1A1AA;
+    --hover-bg:#F4F4F5;
+    --info:#71717A;
+    --success:#16A34A;
+
+    --space-1:4px; --space-2:8px; --space-3:16px; --space-4:32px;
+    --space-5:48px; --space-6:64px; --space-8:96px; --space-10:128px;
   }
 
-  *{ margin:0; padding:0; box-sizing:border-box; }
+  *{ margin:0; padding:0; box-sizing:border-box; border-radius:0 !important; box-shadow:none !important; }
 
   html{ scroll-behavior:smooth; }
 
   body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Inter', -apple-system, sans-serif;
-    line-height:1.5;
+    background:var(--surface-base);
+    color:var(--primary);
+    font-family:'Inter', sans-serif;
+    font-weight:300;
+    line-height:1.65;
     -webkit-font-smoothing:antialiased;
   }
 
-  ::selection{ background:var(--accent); color:#fff; }
-
-  .mono{ font-family:'JetBrains Mono', monospace; }
-
   a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--primary); color:var(--secondary); }
 
-  .wrap{
-    max-width:920px;
-    margin:0 auto;
-    padding:0 28px;
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .wrap{ max-width:1000px; margin:0 auto; padding:0 var(--space-4); }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--primary);
+    outline-offset:2px;
+  }
+
+  /* ---------- TYPE SCALE ---------- */
+  .text-hero{ font-size:64px; font-weight:700; line-height:1.05; letter-spacing:-0.02em; }
+  .text-h1{ font-size:40px; font-weight:700; line-height:1.1; }
+  .text-h2{ font-size:28px; font-weight:600; line-height:1.2; }
+  .text-h3{ font-size:20px; font-weight:600; line-height:1.3; }
+  .text-body{ font-size:16px; font-weight:300; line-height:1.65; }
+  .text-body-sm{ font-size:14px; font-weight:400; line-height:1.6; }
+  .text-caption{ font-size:12px; font-weight:400; line-height:1.5; letter-spacing:0.04em; }
+  .text-mono{ font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:400; line-height:1.5; }
+
+  @media (max-width:640px){
+    .text-hero{ font-size:40px; }
+    .text-h1{ font-size:30px; }
   }
 
   /* ---------- NAV ---------- */
-  header{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(250,250,249,0.85);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:18px 0;
-  }
-  .nav .logo{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:15px;
-    letter-spacing:-0.01em;
-  }
-  .nav .logo span{ color:var(--accent); }
-  .nav ul{
-    display:flex;
-    gap:28px;
-    list-style:none;
-  }
+  header{ padding:var(--space-4) 0; }
+  .nav{ display:flex; justify-content:space-between; align-items:center; }
+  .nav .name{ font-size:14px; font-weight:600; }
+  .nav ul{ display:flex; gap:var(--space-5); list-style:none; }
   .nav ul li a{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    color:var(--muted);
-    transition:color .2s ease;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--info);
+    transition:color 150ms ease;
   }
-  .nav ul li a:hover{ color:var(--ink); }
-  .nav ul li a:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; }
+  .nav ul li a:hover{ color:var(--primary); }
+  @media (max-width:640px){ .nav ul{ gap:var(--space-3); } }
 
-  @media (max-width:640px){
-    .nav ul{ gap:16px; }
-    .nav ul li a{ font-size:11px; }
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Inter', sans-serif;
+    font-weight:500;
+    height:48px;
+    padding:0 var(--space-4);
+    font-size:16px;
+    min-width:128px;
+    transition:background 150ms ease, color 150ms ease, border-color 150ms ease;
   }
+  .btn-primary{ background:var(--primary); color:var(--secondary); }
+  .btn-primary:hover{ background:var(--secondary); color:var(--primary); border:1px solid var(--primary); }
+  .btn-secondary{ background:transparent; color:var(--primary); border:1px solid var(--primary); }
+  .btn-secondary:hover{ background:var(--primary); color:var(--secondary); }
+
+  .btn-row{ display:flex; gap:var(--space-3); flex-wrap:wrap; }
+
+  /* ---------- STATUS CHIP ---------- */
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    height:28px;
+    padding:0 var(--space-3);
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .chip-live{ background:var(--primary); color:var(--secondary); }
+  .chip-outline{ background:transparent; color:var(--primary); border:1px solid var(--primary); }
 
   /* ---------- HERO ---------- */
-  .hero{
-    padding:88px 0 72px;
-    display:grid;
-    grid-template-columns:1.1fr 1fr;
-    gap:48px;
-    align-items:center;
-  }
-  @media (max-width:820px){
-    .hero{ grid-template-columns:1fr; padding:56px 0 48px; }
-  }
+  .hero{ padding:var(--space-10) 0 var(--space-8); }
+  .hero .text-caption{ color:var(--info); display:block; margin-bottom:var(--space-3); }
+  .hero h1{ margin-bottom:var(--space-4); max-width:820px; }
+  .hero .text-body{ color:var(--info); max-width:480px; margin-bottom:var(--space-5); font-weight:300; }
 
-  .eyebrow{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--accent);
-    background:var(--accent-soft);
-    padding:5px 10px;
-    border-radius:20px;
-    margin-bottom:22px;
-  }
-  .eyebrow::before{
-    content:'';
-    width:6px; height:6px;
-    background:var(--accent);
-    border-radius:50%;
-    animation:pulse 1.8s ease-in-out infinite;
-  }
-  @keyframes pulse{
-    0%,100%{ opacity:1; }
-    50%{ opacity:.35; }
-  }
-
-  h1{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:clamp(32px, 5vw, 50px);
-    line-height:1.08;
-    letter-spacing:-0.02em;
-    margin-bottom:16px;
-  }
-
-  .hero p.lead{
-    color:var(--muted);
-    font-size:16px;
-    max-width:440px;
-    margin-bottom:28px;
-  }
-
-  .cta-row{ display:flex; gap:12px; flex-wrap:wrap; }
-
-  .btn{
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px;
-    padding:11px 18px;
-    border-radius:8px;
-    border:1px solid var(--ink);
-    transition:all .2s ease;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-  }
-  .btn-primary{
-    background:var(--ink);
-    color:var(--bg);
-  }
-  .btn-primary:hover{ background:var(--accent); border-color:var(--accent); }
-  .btn-ghost{
-    border-color:var(--line);
-    color:var(--ink);
-  }
-  .btn-ghost:hover{ border-color:var(--ink); }
-  .btn:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-
-  /* ---------- JSON CARD (signature element) ---------- */
-  .json-card{
-    background:#0F1210;
-    border-radius:14px;
-    padding:22px 24px;
-    box-shadow:0 20px 50px -20px rgba(20,23,26,0.35);
-    border:1px solid #1E2420;
-  }
-  .json-card .bar{
-    display:flex;
-    gap:6px;
-    margin-bottom:16px;
-  }
-  .json-card .bar span{
-    width:9px; height:9px; border-radius:50%;
-    background:#3A423C;
-  }
-  .json-card .path{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11.5px;
-    color:#7C877E;
-    margin-bottom:14px;
-  }
-  .json-card pre{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.8px;
-    line-height:1.75;
-    color:#C9D3CC;
-    white-space:pre-wrap;
-    word-break:break-word;
-  }
-  .json-card .k{ color:#7FB89A; }
-  .json-card .s{ color:#E4C88C; }
-  .json-card .cur{
-    display:inline-block;
-    width:7px; height:14px;
-    background:#7FB89A;
-    margin-left:2px;
-    vertical-align:middle;
-    animation:blink 1s steps(1) infinite;
-  }
-  @keyframes blink{ 50%{ opacity:0; } }
-
-  /* ---------- SECTION SHARED ---------- */
-  section{ padding:64px 0; border-top:1px solid var(--line); }
+  /* ---------- SECTION ---------- */
+  section{ padding:var(--space-6) 0; border-top:1px solid var(--border-soft); }
   .section-head{
     display:flex;
-    align-items:baseline;
     justify-content:space-between;
-    margin-bottom:32px;
-    gap:16px;
+    align-items:baseline;
+    margin-bottom:var(--space-5);
+    gap:var(--space-3);
     flex-wrap:wrap;
   }
-  .section-head h2{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:24px;
-    letter-spacing:-0.01em;
-  }
-  .section-tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--muted);
-  }
+  .section-head .index{ color:var(--info); }
 
   /* ---------- ABOUT ---------- */
-  .about-grid{
-    display:grid;
-    grid-template-columns:180px 1fr;
-    gap:32px;
-  }
-  @media (max-width:640px){ .about-grid{ grid-template-columns:1fr; gap:12px; } }
+  .about-grid{ display:grid; grid-template-columns:200px 1fr; gap:var(--space-5); }
+  @media (max-width:640px){ .about-grid{ grid-template-columns:1fr; gap:var(--space-3); } }
   .about-grid .label{
-    font-family:'JetBrains Mono', monospace;
+    font-family:'IBM Plex Mono', monospace;
     font-size:12px;
-    color:var(--muted);
+    color:var(--info);
     text-transform:uppercase;
-    letter-spacing:0.06em;
+    letter-spacing:0.05em;
   }
-  .about-grid p{ font-size:15.5px; color:#3A3E43; max-width:620px; }
-  .about-grid p + p{ margin-top:14px; }
+  .about-grid p + p{ margin-top:var(--space-3); }
+  .about-grid p strong{ font-weight:700; }
 
-  .facts{
+  .fact-list{ margin-top:var(--space-5); }
+  .fact-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:48px;
+    border-bottom:1px solid var(--hover-bg);
+  }
+  .fact-row .fk{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--info); text-transform:uppercase; letter-spacing:0.05em; }
+  .fact-row .fv{ font-size:14px; font-weight:400; }
+
+  /* ---------- PROJECTS LIST ---------- */
+  .project-row{
     display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:1px;
-    background:var(--line);
-    border:1px solid var(--line);
-    border-radius:10px;
-    overflow:hidden;
-    margin-top:36px;
-  }
-  @media (max-width:640px){ .facts{ grid-template-columns:1fr; } }
-  .facts div{
-    background:var(--card);
-    padding:18px 20px;
-  }
-  .facts .fk{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    color:var(--muted);
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    margin-bottom:6px;
-  }
-  .facts .fv{ font-size:14px; font-weight:500; }
-
-  /* ---------- PROJECTS ---------- */
-  .project{
-    display:block;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:22px 24px;
-    margin-bottom:14px;
-    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-  }
-  .project:hover{
-    transform:translateY(-2px);
-    border-color:#CFD3CA;
-    box-shadow:0 14px 30px -18px rgba(20,23,26,0.25);
-  }
-  .project:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  .project-top{
-    display:flex;
+    grid-template-columns:48px 1fr auto;
     align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    margin-bottom:10px;
+    gap:var(--space-4);
+    padding:var(--space-4) 0;
+    border-bottom:1px solid var(--border-soft);
+    transition:background 150ms ease;
   }
-  .endpoint{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
+  .project-row:hover{ background:var(--hover-bg); }
+  .project-row:first-child{ border-top:1px solid var(--border-soft); }
+  .project-idx{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--info); }
+  .project-body h3{ margin-bottom:var(--space-1); }
+  .project-body p{ color:var(--info); font-weight:300; max-width:520px; }
+  .project-meta{ display:flex; align-items:center; gap:var(--space-3); justify-self:end; }
+  .project-meta .url{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--primary); white-space:nowrap; display:none; }
+  @media (min-width:820px){ .project-meta .url{ display:inline; } }
+  .project-meta .arrow{ font-family:'IBM Plex Mono', monospace; font-size:14px; transition:transform 150ms ease; }
+  .project-row:hover .arrow{ transform:translate(2px,-2px); }
+  @media (max-width:640px){
+    .project-row{ grid-template-columns:32px 1fr; }
+    .project-meta{ grid-column:1 / -1; justify-self:start; margin-top:var(--space-2); }
   }
-  .method{
-    background:var(--accent-soft);
-    color:var(--accent);
-    font-weight:600;
-    padding:3px 8px;
-    border-radius:5px;
-    font-size:11px;
-  }
-  .status{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    color:#7FA98F;
-    display:flex; align-items:center; gap:6px;
-  }
-  .status::before{
-    content:'';
-    width:6px; height:6px;
-    border-radius:50%;
-    background:#4C9A6E;
-  }
-  .project h3{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:19px;
-    font-weight:600;
-    margin-bottom:6px;
-  }
-  .project p{
-    color:var(--muted);
-    font-size:14px;
-    max-width:560px;
-  }
-  .project .link{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    color:var(--ink);
-    margin-top:12px;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-  }
-  .project .link::after{ content:'↗'; transition:transform .18s ease; }
-  .project:hover .link::after{ transform:translate(2px,-2px); }
 
-  /* ---------- CONTACT ---------- */
-  .contact{
-    background:#0F1210;
-    border-radius:14px;
-    padding:32px 28px;
-    color:#C9D3CC;
-  }
-  .contact .path{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:#7C877E;
-    margin-bottom:18px;
-  }
-  .contact h2{
-    font-family:'Space Grotesk', sans-serif;
-    color:#fff;
-    font-size:26px;
-    margin-bottom:10px;
-  }
-  .contact p{ color:#9AA69E; font-size:14.5px; margin-bottom:24px; max-width:420px; }
-  .contact .btn-primary{
-    background:#7FB89A;
-    color:#0F1210;
-    border-color:#7FB89A;
-  }
-  .contact .btn-primary:hover{ background:#95CBAE; border-color:#95CBAE; }
-
-  footer{
-    padding:28px 0 40px;
+  /* ---------- CONTACT / FOOTER (inverse surface) ---------- */
+  footer{ background:var(--surface-inverse); color:var(--secondary); padding:var(--space-8) 0 var(--space-6); }
+  footer .foot-top{
     display:flex;
     justify-content:space-between;
-    align-items:center;
+    align-items:flex-end;
     flex-wrap:wrap;
-    gap:12px;
+    gap:var(--space-5);
+    padding-bottom:var(--space-6);
+    border-bottom:1px solid #2A2A2A;
+    margin-bottom:var(--space-5);
   }
-  footer .mono{ font-size:12px; color:var(--muted); }
+  footer .text-caption{ color:#8A8A8E; display:block; margin-bottom:var(--space-3); }
+  footer h2{ max-width:520px; margin-bottom:var(--space-5); }
+  footer .btn-primary{ background:var(--secondary); color:var(--primary); }
+  footer .btn-primary:hover{ background:transparent; color:var(--secondary); border:1px solid var(--secondary); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-3); color:#8A8A8E; }
 
-  /* ---------- reveal on scroll ---------- */
-  .reveal{
-    opacity:0;
-    transform:translateY(14px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .reveal.in{ opacity:1; transform:translateY(0); }
-
+  /* ---------- reveal (<=200ms) ---------- */
+  .reveal{ opacity:0; transition:opacity 200ms ease; }
+  .reveal.in{ opacity:1; }
   @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition:none !important; }
-    .reveal{ opacity:1; transform:none; }
+    *{ transition:none !important; }
+    .reveal{ opacity:1; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <div class="logo">fatah<span>.</span>dev</div>
+<header class="wrap">
+  <div class="nav">
+    <div class="name">Fatah Rachmat Subekti</div>
     <ul>
       <li><a href="#about">Tentang</a></li>
       <li><a href="#projects">Proyek</a></li>
@@ -406,157 +222,109 @@
 <main class="wrap">
 
   <section class="hero" style="border-top:none;">
-    <div>
-      <div class="eyebrow">available_for_work</div>
-      <h1>Fatah Rachmat Subekti</h1>
-      <p class="lead">Software Engineer yang membangun REST API, bot otomasi, dan produk web dari nol — dari backend sampai antarmuka.</p>
-      <div class="cta-row">
-        <a href="#projects" class="btn btn-primary">Lihat proyek</a>
-        <a href="https://wa.me/6287786434080" target="_blank" rel="noopener" class="btn btn-ghost">Hubungi via WhatsApp</a>
-      </div>
-    </div>
-
-    <div class="json-card" aria-hidden="true">
-      <div class="bar"><span></span><span></span><span></span></div>
-      <div class="path">GET /api/profile</div>
-      <pre id="jsonOutput"></pre>
+    <span class="text-caption mono">SOFTWARE ENGINEER — AVAILABLE FOR WORK</span>
+    <h1 class="text-hero">Fatah Rachmat<br>Subekti</h1>
+    <p class="text-body">Mahasiswa Politeknik Negeri Cilacap, Program Studi Teknologi Rekayasa Perangkat Lunak. Membangun REST API, bot otomasi, dan produk web dari nol.</p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">Lihat proyek</a>
+      <a href="https://wa.me/6287786434080" target="_blank" rel="noopener" class="btn btn-secondary">Hubungi via WhatsApp</a>
     </div>
   </section>
 
   <section id="about">
     <div class="section-head">
-      <h2>Tentang</h2>
-      <span class="section-tag mono">01 — profile</span>
+      <h2 class="text-h2">Tentang</h2>
+      <span class="text-mono index">01</span>
     </div>
     <div class="about-grid reveal">
       <div class="label">Ringkasan</div>
       <div>
-        <p>Saat ini menempuh pendidikan di Politeknik Negeri Cilacap, Program Studi Teknologi Rekayasa Perangkat Lunak. Fokus utama pada pengembangan backend, desain REST API, dan otomasi berbasis bot.</p>
-        <p>Terbiasa membangun sistem dari awal — merancang endpoint, menyusun arsitektur, hingga menyelesaikannya dengan antarmuka yang rapi dan siap dipakai.</p>
+        <p class="text-body">Saat ini menempuh pendidikan di <strong>Politeknik Negeri Cilacap</strong>, Program Studi Teknologi Rekayasa Perangkat Lunak. Fokus utama pada pengembangan backend, desain REST API, dan otomasi berbasis bot.</p>
+        <p class="text-body">Terbiasa membangun sistem dari awal — merancang endpoint, menyusun arsitektur, hingga menyelesaikannya dengan antarmuka yang rapi dan siap dipakai.</p>
       </div>
     </div>
 
-    <div class="facts reveal">
-      <div>
-        <div class="fk">Institusi</div>
-        <div class="fv">Politeknik Negeri Cilacap</div>
+    <div class="fact-list reveal">
+      <div class="fact-row">
+        <span class="fk">Institusi</span>
+        <span class="fv">Politeknik Negeri Cilacap</span>
       </div>
-      <div>
-        <div class="fk">Program studi</div>
-        <div class="fv">Teknologi Rekayasa Perangkat Lunak</div>
+      <div class="fact-row">
+        <span class="fk">Program studi</span>
+        <span class="fv">Teknologi Rekayasa Perangkat Lunak</span>
       </div>
-      <div>
-        <div class="fk">Fokus</div>
-        <div class="fv">Backend & Automation</div>
+      <div class="fact-row">
+        <span class="fk">Fokus</span>
+        <span class="fv">Backend & Automation</span>
       </div>
     </div>
   </section>
 
   <section id="projects">
     <div class="section-head">
-      <h2>Proyek</h2>
-      <span class="section-tag mono">02 — endpoints</span>
+      <h2 class="text-h2">Proyek</h2>
+      <span class="text-mono index">02</span>
     </div>
 
-    <a class="project reveal" href="https://ryodev.my.id" target="_blank" rel="noopener">
-      <div class="project-top">
-        <div class="endpoint"><span class="method">GET</span> /api/restful</div>
-        <div class="status">200 OK</div>
+    <a class="project-row reveal" href="https://ryodev.my.id" target="_blank" rel="noopener">
+      <span class="project-idx">01</span>
+      <div class="project-body">
+        <h3 class="text-h3">RyodevAPI</h3>
+        <p class="text-body-sm">Platform REST API — kumpulan endpoint publik lengkap dengan dokumentasi interaktif dan live executor.</p>
       </div>
-      <h3>RyodevAPI</h3>
-      <p>Platform REST API — kumpulan endpoint publik lengkap dengan dokumentasi interaktif dan live executor.</p>
-      <span class="link">ryodev.my.id</span>
+      <div class="project-meta">
+        <span class="chip chip-live">Live</span>
+        <span class="url">ryodev.my.id</span>
+        <span class="arrow">↗</span>
+      </div>
     </a>
 
-    <a class="project reveal" href="https://menfesspnc.vercel.app" target="_blank" rel="noopener">
-      <div class="project-top">
-        <div class="endpoint"><span class="method">GET</span> /api/menfess</div>
-        <div class="status">200 OK</div>
+    <a class="project-row reveal" href="https://menfesspnc.vercel.app" target="_blank" rel="noopener">
+      <span class="project-idx">02</span>
+      <div class="project-body">
+        <h3 class="text-h3">Campus Menfess</h3>
+        <p class="text-body-sm">Platform menfess untuk lingkungan kampus — ruang berbagi pesan anonim secara ringan dan cepat.</p>
       </div>
-      <h3>Campus Menfess</h3>
-      <p>Platform menfess untuk lingkungan kampus — ruang berbagi pesan anonim secara ringan dan cepat.</p>
-      <span class="link">menfesspnc.vercel.app</span>
+      <div class="project-meta">
+        <span class="chip chip-live">Live</span>
+        <span class="url">menfesspnc.vercel.app</span>
+        <span class="arrow">↗</span>
+      </div>
     </a>
 
-    <a class="project reveal" href="https://wa.me/6287786434080" target="_blank" rel="noopener">
-      <div class="project-top">
-        <div class="endpoint"><span class="method">GET</span> /api/whatsapp-bot</div>
-        <div class="status">200 OK</div>
+    <a class="project-row reveal" href="https://wa.me/6287786434080" target="_blank" rel="noopener">
+      <span class="project-idx">03</span>
+      <div class="project-body">
+        <h3 class="text-h3">WhatsApp ChatBOT</h3>
+        <p class="text-body-sm">Bot WhatsApp dengan berbagai command — mulai dari pembuatan stiker, pengenalan audio, hingga AI chat.</p>
       </div>
-      <h3>WhatsApp ChatBOT</h3>
-      <p>Bot WhatsApp dengan berbagai command — mulai dari pembuatan stiker, pengenalan audio, hingga AI chat.</p>
-      <span class="link">wa.me/6287786434080</span>
+      <div class="project-meta">
+        <span class="chip chip-outline">Featured</span>
+        <span class="url">wa.me/6287786434080</span>
+        <span class="arrow">↗</span>
+      </div>
     </a>
   </section>
-
-  <section id="contact">
-    <div class="section-head">
-      <h2>Kontak</h2>
-      <span class="section-tag mono">03 — connect</span>
-    </div>
-    <div class="contact reveal">
-      <div class="path mono">POST /api/contact</div>
-      <h2>Punya proyek atau ide?</h2>
-      <p>Terbuka untuk kolaborasi, freelance, maupun sekadar diskusi seputar pengembangan perangkat lunak.</p>
-      <a href="https://wa.me/6287786434080" target="_blank" rel="noopener" class="btn btn-primary">Kirim pesan WhatsApp</a>
-    </div>
-  </section>
-
-  <footer>
-    <span class="mono">© 2026 Fatah Rachmat Subekti</span>
-    <span class="mono">Cilacap, Indonesia</span>
-  </footer>
 
 </main>
 
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <span class="text-caption mono">03 — KONTAK</span>
+        <h2 class="text-h1">Punya proyek atau ide?</h2>
+      </div>
+      <a href="https://wa.me/6287786434080" target="_blank" rel="noopener" class="btn btn-primary">Kirim pesan WhatsApp</a>
+    </div>
+    <div class="foot-bottom text-body-sm">
+      <span>© 2026 Fatah Rachmat Subekti</span>
+      <span class="mono">Cilacap, Indonesia</span>
+    </div>
+  </div>
+</footer>
+
 <script>
-  // Typing effect for the JSON hero card
-  const jsonLines = [
-    ['"name"', '"Fatah Rachmat Subekti"'],
-    ['"role"', '"Software Engineer"'],
-    ['"status"', '"available_for_work"'],
-    ['"location"', '"Cilacap, Indonesia"'],
-    ['"education"', '"Politeknik Negeri Cilacap — TRPL"']
-  ];
-
-  const el = document.getElementById('jsonOutput');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function renderStatic(){
-    let out = '{\n';
-    jsonLines.forEach((l, i) => {
-      out += `  <span class="k">${l[0]}</span>: <span class="s">${l[1]}</span>${i < jsonLines.length-1 ? ',' : ''}\n`;
-    });
-    out += '}';
-    el.innerHTML = out;
-  }
-
-  if(reduced){
-    renderStatic();
-  } else {
-    let li = 0, ci = 0, buffer = '{\n';
-    function typeNext(){
-      if(li >= jsonLines.length){
-        el.innerHTML = buffer + '\n}';
-        return;
-      }
-      const [k, v] = jsonLines[li];
-      const full = `  <span class="k">${k}</span>: <span class="s">${v}</span>${li < jsonLines.length-1 ? ',' : ''}`;
-      const plainFull = `  ${k}: ${v}${li < jsonLines.length-1 ? ',' : ''}`;
-      if(ci <= plainFull.length){
-        el.innerHTML = buffer + plainFull.slice(0, ci) + '<span class="cur"></span>';
-        ci++;
-        setTimeout(typeNext, 14);
-      } else {
-        buffer += full + '\n';
-        li++; ci = 0;
-        setTimeout(typeNext, 120);
-      }
-    }
-    typeNext();
-  }
-
-  // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -565,8 +333,8 @@
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
-  revealEls.forEach(elx => io.observe(elx));
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
 </script>
 
 </body>
