@@ -121,6 +121,7 @@
   .eyebrows{ display:flex; gap: 48px; flex-wrap: wrap; margin-bottom: 56px; }
   .eyebrow-label{ font-size: 10px; letter-spacing: 0.18em; color: var(--ink-dim); margin-bottom: 8px; }
   .eyebrow-val{ font-size: 14px; }
+  #liveClock{ font-variant-numeric: tabular-nums; }
   .status-dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background: var(--ink); margin-right: 6px; animation: pulse 2s infinite; }
   @keyframes pulse{ 0%,100%{ opacity: 1; } 50%{ opacity: 0.3; } }
 
@@ -265,6 +266,17 @@
     .p-arrow{ order: 3; margin-left: auto; }
   }
 
+  .ripple{
+    position: fixed; width: 8px; height: 8px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(243,243,241,0.4), transparent 70%);
+    pointer-events: none; z-index: 6;
+    transform: translate(-50%,-50%) scale(0);
+    animation: rippleAnim .65s ease-out forwards;
+  }
+  @keyframes rippleAnim{ to{ transform: translate(-50%,-50%) scale(16); opacity: 0; } }
+
+  .cta{ will-change: transform; }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation: none !important; transition: none !important; }
   }
@@ -299,6 +311,10 @@
       <div>
         <div class="eyebrow-label">STATUS</div>
         <div class="eyebrow-val"><span class="status-dot"></span>Open for collab</div>
+      </div>
+      <div>
+        <div class="eyebrow-label">LOCAL TIME</div>
+        <div class="eyebrow-val mono" id="liveClock">--:--:-- WIB</div>
       </div>
     </div>
 
