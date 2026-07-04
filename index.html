@@ -68,12 +68,12 @@
 
   /* topbar */
   .topbar{
-    display:flex; align-items:center; justify-content: space-between; flex-wrap: wrap;
+    display:flex; align-items:center; justify-content: space-between; flex-wrap: nowrap;
     gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--bg3);
   }
-  .path{ font-size: 13px; color: var(--fg-dim); word-break: break-word; }
-  .menu{ display:flex; gap: 6px; flex-wrap: wrap; }
-  .menu a{ text-decoration:none; color: var(--fg-dim); font-size: 13px; padding: 5px 10px; border: 1px solid var(--bg3); border-radius: 3px; transition: background .15s, color .15s; }
+  .path{ font-size: 13px; color: var(--fg-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .menu{ display:flex; gap: 6px; flex-shrink: 0; }
+  .menu a{ text-decoration:none; color: var(--fg-dim); font-size: 13px; padding: 5px 10px; border: 1px solid var(--bg3); border-radius: 3px; transition: background .15s, color .15s; white-space: nowrap; }
   .menu a:hover{ background: #ffffff; color: #000000; }
 
   /* generic panel */
@@ -173,7 +173,7 @@
       <div class="row"><span class="k">shell</span><span class="v">independent-dev.sh</span></div>
       <div class="row"><span class="k">status</span><span class="v">open for collab</span></div>
       <div class="row"><span class="k">location</span><span class="v">Cilacap, ID</span></div>
-      <div class="row"><span class="k">uptime</span><span class="v" id="liveClock">--:--:-- WIB</span></div>
+      <div class="row"><span class="k">time</span><span class="v" id="liveClock">--:--:-- WIB</span></div>
     </div>
 
     <p class="tagline"><span class="comment"># </span>Gw bikin API, bot WhatsApp, dan tools yang gw pake sendiri tiap hari. Asal dari Cilacap, dan gw harap project project ini bisa berguna buat lu juga.<span class="cursor-blink"></span></p>
@@ -260,12 +260,13 @@
       <a class="social-link" href="https://instagram.com/rchmddf" target="_blank" rel="noopener">
         <img src="https://cdn.simpleicons.org/instagram/ffffff" alt="" loading="lazy" /> instagram
       </a>
-      <a class="social-link" href="https://wa.me/6287786434080?text=.menu" target="_blank" rel="noopener">
-        <img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" loading="lazy" /> bot
+      <a class="social-link" href="https://wa.me/6289604097637?text=halo+mokk" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" loading="lazy" /> whatsapp
       </a>
     </div>
 
-    <div class="foot-meta"># 2026 Fatah Rachmat, SE Student Politeknik Negeri Cilacap</div>
+    <div class="foot-meta"># 2026 Fatah Rachmat, SE Student
+Politeknik Negeri Cilacap</div>
   </footer>
 
 </div>
