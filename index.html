@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0a0a0a" />
+<meta name="theme-color" content="#000000" />
 <title>Fatah Rachmat | Software Engineer</title>
 <meta name="description" content="Fatah Rachmat (ryodev), software engineering student di Politeknik Negeri Cilacap dan independent developer. Bikin RyodevAPI, bot WhatsApp, dan tools developer lainnya." />
 <meta name="author" content="Fatah Rachmat" />
@@ -22,10 +22,10 @@
 <meta name="twitter:description" content="SE student & independent developer di Cilacap. Bikin API, bot WhatsApp, dan tools yang dipake tiap hari." />
 <meta name="twitter:image" content="https://itsmefath.my.id/og-image.png" />
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230a0a0a'/%3E%3Cpath d='M8 11l6 5-6 5' stroke='%23ffffff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='17' y1='21' x2='24' y2='21' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -43,350 +43,229 @@
 
 <style>
   :root{
-    --primary: #ffffff;
-    --on-primary: #0a0a0a;
-    --ink: #ffffff;
-    --ink-hover: #fafaf7;
-    --body: #dadbdf;
-    --mute: #7d8187;
-    --hairline: #212327;
-    --hairline-strong: #35383d;
-    --canvas: #0a0a0a;
-    --canvas-soft: #1a1c20;
-    --canvas-card: #191919;
-    --sunset: #ff7a17;
-    --sunset-soft: #ffc285;
-    --dusk: #7c3aed;
-    --twilight: #c4b5fd;
-    --breeze: #a0c3ec;
+    --bg0: #000000;
+    --bg1: #0a0a0a;
+    --bg2: #161616;
+    --bg3: #2a2a2a;
+    --fg: #f5f5f5;
+    --fg-dim: #b0b0b0;
+    --gray: #7a7a7a;
   }
-  *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html{ scroll-behavior: smooth; }
-  a, button{ -webkit-tap-highlight-color: transparent; outline: none; }
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
   body{
-    margin:0; background: var(--canvas); color: var(--ink);
-    font-family: 'Inter', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    width: 100%; overflow-x: hidden;
+    background: var(--bg0); color: var(--fg);
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px; line-height: 1.65;
   }
-  .mono{ font-family: 'IBM Plex Mono', ui-monospace, monospace; }
-  ::selection{ background: var(--ink); color: var(--on-primary); }
-  a:focus-visible, button:focus-visible{ outline: 1.5px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  a{ color: inherit; }
+  img{ max-width: 100%; display:block; }
+  ::selection{ background: #ffffff; color: #000000; }
+  a:focus-visible, button:focus-visible{ outline: 1px solid var(--fg); outline-offset: 2px; }
 
-  /* type scale, derived from the design tokens */
-  .display-xl{ font-size: clamp(40px, 8.5vw, 96px); font-weight: 400; line-height: 0.98; letter-spacing: -0.025em; }
-  .display-md{ font-size: clamp(26px, 4vw, 48px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
-  .display-sm{ font-size: 32px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
-  .display-xs{ font-size: 20px; font-weight: 500; line-height: 1.3; }
-  .body-lg{ font-size: 18px; line-height: 1.6; color: var(--body); }
-  .body-sm{ font-size: 14px; line-height: 1.55; color: var(--mute); }
-  .caption-mono{ font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+  .wrap{ width: 100%; max-width: 760px; margin: 0 auto; padding: 0 20px; }
 
-  .wrap{ position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-
-  nav{
-    position: sticky; top: 0; z-index: 10;
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 16px 24px; backdrop-filter: blur(10px);
-    background: rgba(10,10,10,0.75);
-    border-bottom: 1px solid var(--hairline);
-    max-width: 1100px; margin: 0 auto;
+  /* topbar */
+  .topbar{
+    display:flex; align-items:center; justify-content: space-between; flex-wrap: wrap;
+    gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--bg3);
   }
-  nav .logo{ font-size: 14px; }
-  nav .logo span{ color: var(--mute); }
-  nav .links{ display:flex; align-items:center; gap: 8px; }
-  nav a.nav-link{ color: var(--body); text-decoration:none; font-size: 14px; padding: 8px 16px; border-radius: 9999px; transition: color .2s, background .2s; }
-  nav a.nav-link:hover{ color: var(--ink); background: var(--canvas-soft); }
+  .path{ font-size: 13px; color: var(--fg-dim); word-break: break-word; }
+  .menu{ display:flex; gap: 6px; flex-wrap: wrap; }
+  .menu a{ text-decoration:none; color: var(--fg-dim); font-size: 13px; padding: 5px 10px; border: 1px solid var(--bg3); border-radius: 3px; transition: background .15s, color .15s; }
+  .menu a:hover{ background: #ffffff; color: #000000; }
 
-  /* buttons, always pill shaped */
-  .btn{
-    display:inline-flex; align-items:center; gap:8px; justify-content:center;
-    font-size: 14px; font-weight: 400; text-decoration:none;
-    border-radius: 9999px; padding: 10px 22px; transition: transform .25s ease, background .25s ease, border-color .25s ease;
-    white-space: nowrap;
-  }
-  .btn-primary{ background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); }
-  .btn-primary:hover{ background: var(--ink-hover); transform: translateY(-1px); }
-  .btn-outline{ background: transparent; color: var(--ink); border: 1px solid var(--hairline-strong); }
-  .btn-outline:hover{ border-color: var(--ink); transform: translateY(-1px); }
+  /* generic panel */
+  .panel{ border: 1px solid var(--bg3); border-radius: 4px; background: var(--bg1); padding: 20px; }
 
-  /* hero */
-  .hero{ position: relative; padding: 100px 0 56px; }
-  .cosmic-glow{
-    position:absolute; top:-260px; left:50%; width:920px; height:920px;
-    transform: translateX(-50%);
-    background:
-      radial-gradient(circle at 32% 30%, rgba(124,58,237,0.22), transparent 60%),
-      radial-gradient(circle at 68% 68%, rgba(255,122,23,0.16), transparent 60%);
-    filter: blur(70px); pointer-events:none; z-index: 0;
-    animation: drift 20s ease-in-out infinite alternate;
-  }
-  @keyframes drift{ from{ transform: translate(-50%,0) scale(1); } to{ transform: translate(-46%, 24px) scale(1.06); } }
+  .section{ padding: 48px 0; border-bottom: 1px solid var(--bg2); }
+  .section:last-of-type{ border-bottom: none; }
+  .section-head{ display:flex; align-items:center; gap: 10px; margin-bottom: 24px; color: var(--gray); flex-wrap: wrap; }
+  .section-head .rule{ flex: 1 1 40px; min-width: 20px; border-top: 1px dashed var(--bg3); }
+  .section-head h2{ font-size: 18px; font-weight: 600; color: var(--fg); }
 
-  .hero-inner{ position: relative; z-index: 1; }
-  .chips{ display:flex; flex-wrap:wrap; gap: 10px; margin-bottom: 32px; }
-  .chip{
-    display:inline-flex; align-items:center; gap:8px;
-    border: 1px solid var(--hairline); border-radius: 9999px;
-    padding: 7px 14px; font-size: 12px;
+  .btn-cmd{
+    display:inline-block; text-decoration:none; color: var(--fg);
+    border: 1px solid var(--bg3); border-radius: 4px;
+    padding: 10px 16px; font-size: 14px; transition: background .15s, color .15s;
+    max-width: 100%; overflow-wrap: break-word;
   }
-  .chip .dot{ width:6px; height:6px; border-radius:50%; background: var(--sunset); animation: pulse 2s infinite; }
-  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+  .btn-cmd:hover{ background: var(--fg); color: var(--bg0); }
+  .btn-cmd.primary{ background: var(--fg); color: var(--bg0); }
+  .btn-cmd.primary:hover{ background: var(--fg-dim); }
+
+  /* hero, single column always, no fragile side-by-side layout */
+  .hero{ padding: 44px 0 8px; }
+  .hello{ font-size: clamp(26px, 7vw, 40px); font-weight: 700; line-height: 1.2; margin-bottom: 24px; }
+
+  .facts-list{ display:flex; flex-direction: column; gap: 6px; margin-bottom: 28px; font-size: 14px; }
+  .facts-list .row{ display:flex; gap: 10px; flex-wrap: wrap; }
+  .facts-list .k{ color: var(--gray); width: 76px; flex-shrink: 0; }
+  .facts-list .v{ color: var(--fg); word-break: break-word; }
   #liveClock{ font-variant-numeric: tabular-nums; }
 
-  h1.headline{ margin: 0; opacity:0; transform: translateY(16px); animation: rise .8s ease forwards .1s; }
-  h1.headline .dim{ color: var(--mute); }
-  .tagline{ margin-top: 20px; max-width: 480px; opacity:0; transform: translateY(12px); animation: rise .8s ease forwards .3s; }
-  .hero-actions{ display:flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; opacity:0; animation: rise .8s ease forwards .45s; }
-  @keyframes rise{ to{ opacity:1; transform: translateY(0); } }
+  .tagline{ color: var(--fg-dim); max-width: 640px; margin-bottom: 26px; }
+  .tagline .comment{ color: var(--gray); }
+  .hero-actions{ display:flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
 
-  .terminal{
-    margin-top: 48px; border: 1px solid var(--hairline); border-radius: 8px;
-    background: var(--canvas-card); overflow: hidden;
-    opacity:0; animation: rise .8s ease forwards .6s;
-  }
-  .terminal-bar{ display:flex; align-items:center; gap:8px; padding: 10px 14px; border-bottom: 1px solid var(--hairline); }
-  .term-dot{ width:9px; height:9px; border-radius:50%; }
-  .terminal-title{ margin-left: 8px; font-size: 11px; color: var(--mute); letter-spacing: 0.06em; }
-  .terminal-body{ padding: 20px; font-size: 13px; line-height: 1.9; min-height: 118px; }
-  .terminal-body .row{ display:flex; gap: 8px; }
-  .prompt{ color: var(--mute); flex-shrink: 0; }
-  .out{ color: var(--ink); }
-  .cursor{ display:inline-block; width:7px; height:14px; background: var(--ink); margin-left:2px; vertical-align: -2px; animation: blink 1s step-end infinite; }
+  .cursor-blink{ display:inline-block; width:8px; height:16px; background: var(--fg); margin-left:2px; vertical-align:-3px; animation: blink 1s step-end infinite; }
   @keyframes blink{ 50%{ opacity: 0; } }
 
-  /* sections */
-  .section{ padding: 72px 0; border-top: 1px solid var(--hairline); }
-  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom: 36px; gap: 16px; flex-wrap: wrap; }
-  .section-head h2{ margin: 6px 0 0; }
-  .count-chip{ font-size: 12px; color: var(--mute); border: 1px solid var(--hairline); border-radius: 9999px; padding: 6px 14px; }
+  /* about */
+  .about-body p{ color: var(--fg-dim); margin-bottom: 14px; }
+  .about-body strong{ color: var(--fg); }
+  .fact-grid{ display:flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .fact-card{ flex: 1 1 140px; border: 1px solid var(--bg3); border-radius: 4px; padding: 16px; }
+  .fact-num{ font-size: 24px; font-weight: 700; }
+  .fact-label{ font-size: 12px; color: var(--gray); margin-top: 4px; }
 
-  /* cards, the system's only elevation cue is the hairline */
-  .card{ background: var(--canvas-card); border: 1px solid var(--hairline); border-radius: 8px; padding: 24px; transition: border-color .25s ease; }
-  .card:hover{ border-color: var(--hairline-strong); }
+  /* stack list */
+  .pkg-list{ border: 1px solid var(--bg3); border-radius: 4px; overflow: hidden; }
+  .pkg-row{ display:flex; align-items:center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--bg2); font-size: 14px; flex-wrap: wrap; }
+  .pkg-row:last-child{ border-bottom: none; }
+  .pkg-row:hover{ background: var(--bg2); }
+  .pkg-row img{ width: 18px; height: 18px; flex-shrink: 0; }
+  .pkg-row .name{ flex: 1 1 auto; min-width: 100px; }
+  .pkg-row .ver{ color: var(--gray); font-size: 13px; }
 
-  .about-grid{ display:grid; grid-template-columns: 1fr; gap: 28px; }
-  .about-body p{ margin: 0 0 14px; max-width: 620px; }
-  .about-body strong{ color: var(--ink); font-weight: 500; }
-  .fact-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 12px; }
-  .fact-num{ font-family: 'IBM Plex Mono', monospace; }
+  /* projects */
+  .project{ display:block; text-decoration:none; color: var(--fg); margin-bottom: 16px; }
+  .project-top{ display:flex; align-items:center; justify-content:space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .p-title{ font-size: 16px; font-weight: 600; }
+  .p-tag{ font-size: 11px; padding: 3px 8px; border: 1px solid var(--bg3); border-radius: 3px; color: var(--gray); flex-shrink: 0; }
+  .p-desc{ color: var(--fg-dim); font-size: 13.5px; margin-bottom: 8px; }
+  .p-url{ color: var(--gray); font-size: 12.5px; }
+  .project:hover .panel{ border-color: var(--fg); }
 
-  /* stack marquee, real brand logos */
-  .stack-viewport{
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  }
-  .stack-track{ display:flex; gap: 16px; width: max-content; animation: marquee 30s linear infinite; }
-  .stack-track:hover{ animation-play-state: paused; }
-  @keyframes marquee{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
-  .stack-item{
-    display:flex; align-items:center; gap: 12px; flex-shrink: 0;
-    padding: 14px 20px; border-radius: 8px; border: 1px solid var(--hairline); background: var(--canvas-card);
-    transition: border-color .25s ease, transform .25s ease;
-  }
-  .stack-item:hover{ border-color: var(--hairline-strong); transform: translateY(-2px); }
-  .stack-item img{ width: 26px; height: 26px; }
-  .stack-label{ font-size: 13px; color: var(--body); }
-
-  /* project cards */
-  .project{
-    display:block; text-decoration:none; color: var(--ink); margin-bottom: 16px;
-    opacity: 0; transform: translateY(16px); transition: transform .5s ease, opacity .5s ease, border-color .25s ease;
-  }
-  .project.visible{ opacity: 1; transform: translateY(0); }
-  .project-top{ display:flex; align-items:center; justify-content:space-between; gap: 16px; margin-bottom: 10px; }
-  .p-title-row{ display:flex; align-items:center; gap: 10px; flex-wrap: wrap; }
-  .p-tag{ font-size: 11px; letter-spacing: 0.06em; color: var(--mute); border: 1px solid var(--hairline); padding: 3px 10px; border-radius: 9999px; }
-  .p-tag.accent-dusk{ color: var(--twilight); border-color: rgba(124,58,237,0.35); }
-  .p-tag.accent-sunset{ color: var(--sunset-soft); border-color: rgba(255,122,23,0.35); }
-  .p-tag.accent-breeze{ color: var(--breeze); border-color: rgba(160,195,236,0.35); }
-  .p-arrow{
-    flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--hairline);
-    display:flex; align-items:center; justify-content:center; transition: transform .3s ease, background .3s ease;
-  }
-  .project:hover .p-arrow{ transform: rotate(45deg); background: var(--ink); }
-  .project:hover .p-arrow svg{ stroke: var(--on-primary); }
-  .p-arrow svg{ width:14px; height:14px; stroke: var(--ink); transition: stroke .2s; }
-  .p-desc{ max-width: 560px; }
-  .p-url{ font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--mute); margin-top: 10px; display:block; }
-
-  /* footer */
-  footer{ padding: 72px 0 48px; text-align: center; border-top: 1px solid var(--hairline); }
-  .socials{ display:flex; justify-content:center; gap: 12px; margin-top: 32px; }
+  footer{ padding: 48px 0; text-align: center; }
+  .socials{ display:flex; justify-content:center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
   .social-link{
-    display:flex; align-items:center; justify-content:center; width: 42px; height: 42px;
-    border-radius: 9999px; border: 1px solid var(--hairline);
-    transition: border-color .2s ease, transform .3s ease;
+    text-decoration:none; color: var(--fg-dim); display:flex; align-items:center; gap:6px;
+    font-size: 13px; border: 1px solid var(--bg3); border-radius: 4px; padding: 8px 12px;
+    transition: color .15s, border-color .15s;
   }
-  .social-link:hover{ border-color: var(--hairline-strong); transform: translateY(-2px); }
-  .social-link img{ width: 18px; height: 18px; }
-  .foot-meta{ margin-top: 28px; font-size: 12px; color: var(--mute); }
+  .social-link:hover{ color: var(--fg); border-color: var(--fg); }
+  .social-link img{ width: 16px; height: 16px; }
+  .foot-meta{ margin-top: 24px; font-size: 12px; color: var(--gray); }
 
-  .ripple{
-    position: fixed; width: 8px; height: 8px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,194,133,0.5), transparent 70%);
-    pointer-events: none; z-index: 6; transform: translate(-50%,-50%) scale(0);
-    animation: rippleAnim .65s ease-out forwards;
-  }
-  @keyframes rippleAnim{ to{ transform: translate(-50%,-50%) scale(16); opacity: 0; } }
-
-  @media (max-width: 640px){
-    nav .links a.nav-link:not(:last-child){ display: none; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    *{ animation: none !important; transition: none !important; }
-  }
+  @media (prefers-reduced-motion: reduce){ *{ animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
-<div class="ambient-glow" id="glow"></div>
-
-<nav>
-  <div class="logo mono"><span>itsmefath</span>.my.id</div>
-  <div class="links">
-    <a class="nav-link" href="#about">About</a>
-    <a class="nav-link" href="#work">Work</a>
-    <a class="nav-link btn btn-outline" href="#contact" style="padding:8px 18px;">Contact</a>
-  </div>
-</nav>
+<header class="topbar">
+  <span class="path">fatah@itsmefath:~$</span>
+  <nav class="menu">
+    <a href="#about">[about]</a>
+    <a href="#work">[work]</a>
+    <a href="#contact">[contact]</a>
+  </nav>
+</header>
 
 <div class="wrap">
 
   <section class="hero">
-    <div class="cosmic-glow"></div>
-    <div class="hero-inner">
-      <div class="chips">
-        <div class="chip mono"><span class="dot"></span>Open for collab</div>
-        <div class="chip mono">Cilacap, ID</div>
-        <div class="chip mono" id="liveClock">--:--:-- WIB</div>
-      </div>
+    <div class="hello">Halo!<br>Gw Fatah.</div>
 
-      <h1 class="headline display-xl">Halo, gw Fatah<span class="dim">.</span></h1>
-      <p class="tagline body-lg">Gw bikin API, bot WhatsApp, dan tools yang gw pake sendiri tiap hari. Asal dari Cilacap, dan gw harap project project ini bisa berguna buat lu juga.</p>
+    <div class="facts-list">
+      <div class="row"><span class="k">host</span><span class="v">itsmefath.my.id</span></div>
+      <div class="row"><span class="k">shell</span><span class="v">independent-dev.sh</span></div>
+      <div class="row"><span class="k">status</span><span class="v">open for collab</span></div>
+      <div class="row"><span class="k">location</span><span class="v">Cilacap, ID</span></div>
+      <div class="row"><span class="k">uptime</span><span class="v" id="liveClock">--:--:-- WIB</span></div>
+    </div>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">Lihat project</a>
-        <a class="btn btn-outline" href="#contact">Chat gw</a>
-      </div>
+    <p class="tagline"><span class="comment"># </span>Gw bikin API, bot WhatsApp, dan tools yang gw pake sendiri tiap hari. Asal dari Cilacap, dan gw harap project project ini bisa berguna buat lu juga.<span class="cursor-blink"></span></p>
 
-      <div class="terminal mono">
-        <div class="terminal-bar">
-          <div class="term-dot" style="background:var(--sunset)"></div>
-          <div class="term-dot" style="background:var(--dusk)"></div>
-          <div class="term-dot" style="background:var(--breeze)"></div>
-          <div class="terminal-title">itsmefath.my.id: ~</div>
-        </div>
-        <div class="terminal-body" id="termBody"></div>
-      </div>
+    <div class="hero-actions">
+      <a class="btn-cmd primary" href="#work">./lihat_project.sh</a>
+      <a class="btn-cmd" href="#contact">./contact.sh</a>
     </div>
   </section>
 
   <section class="section" id="about">
-    <div class="section-head">
-      <div>
-        <div class="caption-mono">Get to know</div>
-        <h2 class="display-md">About gw</h2>
-      </div>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-body body-lg">
+    <div class="section-head"><span>$</span><h2>cat about.md</h2><div class="rule"></div></div>
+    <div class="panel">
+      <div class="about-body">
         <p>Gw <strong>Fatah Rachmat</strong>, lagi kuliah di jurusan Rekayasa Perangkat Lunak, Politeknik Negeri Cilacap. Selain ngerjain tugas kuliah, gw suka ngoprek project sendiri di luar jam kelas, mulai dari REST API, bot WhatsApp, sampe eksperimen kecil yang kadang nggak kepake tapi seru buat dicoba.</p>
         <p>Gaya kerja gw simpel: bikin, coba live, kalo error ya benerin. Semua project yang lu liat di bawah ini jalan di server milik gw sendiri, bukan sekadar demo.</p>
       </div>
-
       <div class="fact-grid">
-        <div class="card">
-          <div class="fact-num display-sm">2+</div>
-          <div class="caption-mono" style="margin-top:6px;">WhatsApp bots shipped</div>
+        <div class="fact-card">
+          <div class="fact-num" data-target="2" data-suffix="+">0+</div>
+          <div class="fact-label">whatsapp bots shipped</div>
         </div>
-        <div class="card">
-          <div class="fact-num display-sm">8+</div>
-          <div class="caption-mono" style="margin-top:6px;">API endpoints live</div>
+        <div class="fact-card">
+          <div class="fact-num" data-target="8" data-suffix="+">0+</div>
+          <div class="fact-label">api endpoints live</div>
         </div>
-        <div class="card">
-          <div class="fact-num display-sm">100%</div>
-          <div class="caption-mono" style="margin-top:6px;">Self hosted</div>
+        <div class="fact-card">
+          <div class="fact-num" data-target="100" data-suffix="%">0%</div>
+          <div class="fact-label">self hosted</div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section" id="stack">
-    <div class="section-head">
-      <div>
-        <div class="caption-mono">Tools I reach for</div>
-        <h2 class="display-md">Stack</h2>
-      </div>
-    </div>
-    <div class="stack-viewport">
-      <div class="stack-track" id="stackTrack"></div>
-    </div>
+    <div class="section-head"><span>$</span><h2>pkg list --installed</h2><div class="rule"></div></div>
+    <div class="pkg-list" id="pkgList"></div>
   </section>
 
   <section class="section" id="work">
-    <div class="section-head">
-      <div>
-        <div class="caption-mono">Selected work</div>
-        <h2 class="display-md">Project gw</h2>
-      </div>
-      <div class="count-chip mono" id="projectCount">03</div>
-    </div>
+    <div class="section-head"><span>$</span><h2>ls ~/projects</h2><div class="rule"></div></div>
 
-    <a class="project card" href="https://menfesspnc.vercel.app" target="_blank" rel="noopener">
-      <div class="project-top">
-        <div class="p-title-row">
-          <span class="display-xs">Campus Menfess</span>
-          <span class="p-tag accent-breeze">WEB</span>
+    <a class="project" href="https://menfesspnc.vercel.app" target="_blank" rel="noopener">
+      <div class="panel">
+        <div class="project-top">
+          <span class="p-title">campus-menfess</span>
+          <span class="p-tag">web</span>
         </div>
-        <div class="p-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+        <p class="p-desc">Platform pesan anonim buat mahasiswa kampus, khususnya buat anak PNC. Lu bisa ngirim menfess tanpa ribet, dengan tampilan yang simpel.</p>
+        <span class="p-url">menfesspnc.vercel.app</span>
       </div>
-      <p class="p-desc body-sm">Platform pesan anonim buat mahasiswa kampus, khususnya buat anak PNC. Lu bisa ngirim menfess tanpa ribet, dengan tampilan yang simpel.</p>
-      <span class="p-url">menfesspnc.vercel.app</span>
     </a>
 
-    <a class="project card" href="https://ryodev.my.id" target="_blank" rel="noopener">
-      <div class="project-top">
-        <div class="p-title-row">
-          <span class="display-xs">RyodevAPI, free API for developers</span>
-          <span class="p-tag accent-sunset">FREE API</span>
+    <a class="project" href="https://ryodev.my.id" target="_blank" rel="noopener">
+      <div class="panel">
+        <div class="project-top">
+          <span class="p-title">ryodevapi</span>
+          <span class="p-tag">free api</span>
         </div>
-        <div class="p-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+        <p class="p-desc">REST API gratis buat developer, ada brat maker, QR generator, AI, image enhancer, dan lainnya. Dokumentasi nya lengkap, dan lu bisa langsung nyoba dari web gw.</p>
+        <span class="p-url">ryodev.my.id</span>
       </div>
-      <p class="p-desc body-sm">REST API gratis buat developer, ada brat maker, QR generator, AI, image enhancer, dan lainnya. Dokumentasi nya lengkap, dan lu bisa langsung nyoba dari web gw.</p>
-      <span class="p-url">ryodev.my.id</span>
     </a>
 
-    <a class="project card" href="https://wa.me/6287786434080?text=.menu" target="_blank" rel="noopener">
-      <div class="project-top">
-        <div class="p-title-row">
-          <span class="display-xs">WhatsApp Chatbot</span>
-          <span class="p-tag accent-dusk">BOT</span>
+    <a class="project" href="https://wa.me/6287786434080?text=.menu" target="_blank" rel="noopener">
+      <div class="panel">
+        <div class="project-top">
+          <span class="p-title">whatsapp-chatbot</span>
+          <span class="p-tag">bot</span>
         </div>
-        <div class="p-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+        <p class="p-desc">Bot WA berbasis Baileys, plugin modular, sticker maker, Shazam, AI vision, sampe fitur owner custom.</p>
+        <span class="p-url">wa.me/6287786434080</span>
       </div>
-      <p class="p-desc body-sm">Bot WA berbasis Baileys, plugin modular, sticker maker, Shazam, AI vision, sampe fitur owner custom.</p>
-      <span class="p-url">wa.me/6287786434080</span>
     </a>
   </section>
 
   <footer id="contact">
-    <a class="btn btn-primary" href="https://wa.me/6289604097637?text=halo+mokk" target="_blank" rel="noopener">Chat gw kalo lu butuh yak →</a>
+    <a class="btn-cmd primary" href="https://wa.me/6289604097637?text=halo+mokk" target="_blank" rel="noopener">./chat_gw.sh --whatsapp</a>
 
     <div class="socials">
-      <a class="social-link" href="https://github.com/ryodevs" target="_blank" rel="noopener" aria-label="GitHub ryodevs">
-        <img src="https://cdn.simpleicons.org/github/ffffff" alt="" loading="lazy" />
+      <a class="social-link" href="https://github.com/ryodevs" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/github/ffffff" alt="" loading="lazy" /> github
       </a>
-      <a class="social-link" href="https://instagram.com/rchmddf" target="_blank" rel="noopener" aria-label="Instagram rchmddf">
-        <img src="https://cdn.simpleicons.org/instagram/ffffff" alt="" loading="lazy" />
+      <a class="social-link" href="https://instagram.com/rchmddf" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/instagram/ffffff" alt="" loading="lazy" /> instagram
       </a>
-      <a class="social-link" href="https://wa.me/6287786434080?text=.menu" target="_blank" rel="noopener" aria-label="WhatsApp bot">
-        <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" loading="lazy" />
+      <a class="social-link" href="https://wa.me/6287786434080?text=.menu" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" loading="lazy" /> bot
       </a>
     </div>
 
-    <div class="foot-meta mono">© 2026 Fatah Rachmat · SE Student Politeknik Negeri Cilacap</div>
+    <div class="foot-meta"># 2026 Fatah Rachmat, SE Student Politeknik Negeri Cilacap</div>
   </footer>
 
 </div>
@@ -394,57 +273,23 @@
 <script>
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // typing terminal effect
-  const lines = [
-    { p: '$', t: 'whoami', out: 'fatah rachmat' },
-    { p: '$', t: 'cat role.txt', out: 'software engineering student · independent developer' },
-    { p: '$', t: 'ls stack/', out: 'node · typescript · react · vite · vercel' },
+  const pkgs = [
+    { name: 'nodejs', ver: '20.11.0', slug: 'nodedotjs' },
+    { name: 'typescript', ver: '5.4.0', slug: 'typescript' },
+    { name: 'react', ver: '18.3.0', slug: 'react' },
+    { name: 'vite', ver: '5.2.0', slug: 'vite' },
+    { name: 'vercel-cli', ver: 'latest', slug: 'vercel' },
+    { name: 'git', ver: '2.44.0', slug: 'git' },
+    { name: 'github-cli', ver: 'latest', slug: 'github' },
   ];
-  const body = document.getElementById('termBody');
-  async function typeLine(line){
-    const row = document.createElement('div');
-    row.className = 'row';
-    const prompt = document.createElement('span');
-    prompt.className = 'prompt'; prompt.textContent = line.p;
-    const cmd = document.createElement('span'); cmd.className = 'out';
-    row.appendChild(prompt); row.appendChild(cmd); body.appendChild(row);
-    if (reduced){ cmd.textContent = line.t; }
-    else { for (let i = 0; i <= line.t.length; i++){ cmd.textContent = line.t.slice(0, i); await new Promise(r => setTimeout(r, 28)); } }
-    const outRow = document.createElement('div');
-    outRow.style.color = 'var(--mute)'; outRow.style.paddingLeft = '20px'; outRow.textContent = line.out;
-    body.appendChild(outRow);
-    await new Promise(r => setTimeout(r, 200));
-  }
-  async function runTerminal(){ for (const line of lines){ await typeLine(line); } const cur = document.createElement('span'); cur.className = 'cursor'; body.appendChild(cur); }
-  runTerminal();
+  document.getElementById('pkgList').innerHTML = pkgs.map(p => `
+    <div class="pkg-row">
+      <img src="https://cdn.simpleicons.org/${p.slug}/ffffff" alt="${p.name} logo" loading="lazy" />
+      <span class="name">${p.name}</span>
+      <span class="ver">${p.ver}</span>
+    </div>
+  `).join('');
 
-  // scroll reveal for project cards
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.project').forEach(el => io.observe(el));
-
-  // dynamic project count
-  const projectCount = document.querySelectorAll('.project').length;
-  document.getElementById('projectCount').textContent = String(projectCount).padStart(2, '0');
-
-  // real stack logos via Simple Icons CDN
-  const stack = [
-    { name: 'Node.js', slug: 'nodedotjs', color: '339933' },
-    { name: 'TypeScript', slug: 'typescript', color: '3178C6' },
-    { name: 'React', slug: 'react', color: '61DAFB' },
-    { name: 'Vite', slug: 'vite', color: '646CFF' },
-    { name: 'Vercel', slug: 'vercel', color: 'ffffff' },
-    { name: 'Git', slug: 'git', color: 'F05032' },
-    { name: 'GitHub', slug: 'github', color: 'ffffff' },
-  ];
-  const track = document.getElementById('stackTrack');
-  const renderStack = () => stack.map(s =>
-    `<div class="stack-item"><img src="https://cdn.simpleicons.org/${s.slug}/${s.color}" alt="${s.name} logo" loading="lazy" /><span class="stack-label mono">${s.name}</span></div>`
-  ).join('');
-  track.innerHTML = renderStack() + renderStack();
-
-  // live Cilacap (WIB) clock
   const clockEl = document.getElementById('liveClock');
   function updateClock(){
     const wib = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
@@ -455,14 +300,11 @@
   }
   updateClock(); setInterval(updateClock, 1000);
 
-  // count-up animation for the about stats
   function animateCount(el){
-    const raw = el.textContent.trim();
-    const match = raw.match(/^(\d+)(.*)$/);
-    if (!match) return;
-    const target = parseInt(match[1], 10); const suffix = match[2];
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
     if (reduced){ el.textContent = target + suffix; return; }
-    const duration = 900; const start = performance.now();
+    const duration = 800; const start = performance.now();
     function step(now){
       const p = Math.min((now - start) / duration, 1);
       el.textContent = Math.floor(p * target) + suffix;
@@ -474,48 +316,6 @@
     entries.forEach(e => { if (e.isIntersecting){ animateCount(e.target); obs.unobserve(e.target); } });
   }, { threshold: 0.6 });
   document.querySelectorAll('.fact-num').forEach(el => factIo.observe(el));
-
-  // magnetic pull on primary buttons
-  if (!reduced){
-    document.querySelectorAll('.btn-primary').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
-  }
-
-  // click ripple
-  if (!reduced){
-    document.addEventListener('click', (e) => {
-      const r = document.createElement('div'); r.className = 'ripple';
-      r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
-      document.body.appendChild(r); setTimeout(() => r.remove(), 700);
-    });
-  }
-
-  // scramble/decode effect on nav links
-  const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  function scrambleText(el){
-    if (reduced) return;
-    const original = el.dataset.text || el.textContent;
-    el.dataset.text = original;
-    clearInterval(el._scrambleInterval);
-    let iteration = 0;
-    el._scrambleInterval = setInterval(() => {
-      el.textContent = original.split('').map((ch, idx) => {
-        if (ch === ' ') return ' ';
-        if (idx < iteration) return original[idx];
-        return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-      }).join('');
-      iteration += 0.6;
-      if (iteration >= original.length){ clearInterval(el._scrambleInterval); el.textContent = original; }
-    }, 30);
-  }
-  document.querySelectorAll('.nav-link').forEach(a => a.addEventListener('mouseenter', () => scrambleText(a)));
 </script>
 
 </body>
