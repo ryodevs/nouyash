@@ -23,6 +23,10 @@
 <meta name="twitter:image" content="https://itsmefath.my.id/og-image.png" />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='18' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -73,6 +77,51 @@
     <div class="hero-actions">
       <a class="btn-cmd primary" href="#work">my project guweh</a>
       <a class="btn-cmd" href="#contact">my kontak guweh</a>
+    </div>
+  </section>
+
+  <section class="section" id="news" style="background: var(--bg1);">
+    <div class="section-head"><span>$</span><h2>update terbaru</h2><div class="rule"></div></div>
+    <div class="panel">
+      <div class="news-list">
+        <div class="news-card">
+          <span class="news-date">17 Dec 2026</span>
+          <div class="news-content">
+            <h3>NYOYAAPI v2.0 diterbitkan</h3>
+            <p>API baru dengan endpoint QR generator dan image enhancer. Coba langsung dari <a href="https://ryodev.my.id" target="_blank" rel="noopener">ryodev.my.id</a></p>
+          </div>
+        </div>
+        <div class="news-card">
+          <span class="news-date">10 Dec 2026</span>
+          <div class="news-content">
+            <h3>Bot WhatsApp modular update</h3>
+            <p>Menambah fitur sticker maker dan AI vision. Full documentation di <a href="https://github.com/ryodevs" target="_blank" rel="noopener">GitHub</a></p>
+          </div>
+        </div>
+        <div class="news-card">
+          <span class="news-date">01 Dec 2026</span>
+          <div class="news-content">
+            <h3>Website portfolio di-deploy</h3>
+            <p>Sudah live di <a href="https://itsmefath.my.id" target="_blank" rel="noopener">itsmefath.my.id</a> dengan domain kustom.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonials" style="background: var(--bg1);">
+    <div class="section-head"><span>$</span><h2>what client say</h2><div class="rule"></div></div>
+    <div class="panel">
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"API-nya cepat dan documentation-nya lengkap. Sudah bantu project ku banyak."</p>
+          <p class="testimonial-author">— Developer PNC</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Bot WA-nya stabil, mudah dikolom, dan fitur AI-nya bisa dipake."</p>
+          <p class="testimonial-author">— Mahasiswa Politeknik</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -143,7 +192,14 @@
   </section>
 
   <footer id="contact">
-    <a class="btn-cmd primary" href="https://wa.me/6289604097637?text=halo+mokk" target="_blank" rel="noopener">klik sini ngab buat wangsaf gw</a>
+    <div class="newsletter">
+      <h3>Newsletter</h3>
+      <p>Dapat update terbaru ke emailmu</p>
+      <form action="https://formspree.io/f/xxxxxxx" method="POST">
+        <input type="email" name="email" placeholder="masukkan emailmu..." required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
 
     <div class="socials">
       <a class="social-link" href="https://github.com/ryodevs" target="_blank" rel="noopener">
@@ -157,7 +213,10 @@
       </a>
     </div>
 
-    <div class="foot-meta"># 2026 Fatah Rachmat, SE Student of Politeknik Negeri Cilacap</div>
+    <div class="foot-meta">
+      # 2026 Fatha Rachmat, SE Student of Politeknik Negeri Cilacap<br>
+      Last updated: <span id="lastUpdated"></span>
+    </div>
   </footer>
 
 </div>
@@ -208,6 +267,9 @@
     entries.forEach(e => { if (e.isIntersecting){ animateCount(e.target); obs.unobserve(e.target); } });
   }, { threshold: 0.6 });
   document.querySelectorAll('.fact-num').forEach(el => factIo.observe(el));
+  
+  // Last updated date
+  document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
 </script>
 
 </body>

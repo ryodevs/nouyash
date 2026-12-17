@@ -105,4 +105,27 @@ footer{ padding: 48px 0; text-align: center; }
 .social-link img{ width: 16px; height: 16px; }
 .foot-meta{ margin-top: 24px; font-size: 12px; color: var(--gray); }
 
+/* newsletter */
+.newsletter{ max-width: 400px; margin: 0 auto; text-align: center; }
+.newsletter h3{ margin-bottom: 12px; color: var(--fg); }
+.newsletter p{ margin-bottom: 16px; color: var(--fg-dim); }
+.newsletter input{ width: 100%; padding: 12px; border: 1px solid var(--bg3); border-radius: 4px; background: var(--bg2); color: var(--fg); font-size: 14px; margin-bottom: 8px; }
+.newsletter input:focus{ outline: none; border-color: var(--fg); }
+.newsletter button{ width: 100%; padding: 12px; background: var(--fg); color: var(--bg0); border: none; border-radius: 4px; font-size: 14px; cursor: pointer; transition: opacity .15s; }
+.newsletter button:hover{ opacity: 0.9; }
+
+/* testimonials */
+.testimonial-grid{ display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+.testimonial-card{ background: var(--bg2); border: 1px solid var(--bg3); border-radius: 4px; padding: 24px; }
+.testimonial-text{ font-size: 15px; margin-bottom: 12px; color: var(--fg-dim); quote: '\201C'; quotes: '\201C' '\201D'; }
+.testimonial-text::before{ content: open-quote; color: var(--fg); font-size: 40px; display: block; margin-bottom: 8px; }
+.testimonial-text::after{ content: close-quote; color: var(--fg); font-size: 40px; display: block; }
+.testimonial-author{ text-align: right; font-size: 13px; color: var(--gray); }
+
+/* news */
+.news-card{ margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--bg3); }
+.news-date{ color: var(--gray); font-size: 13px; margin-bottom: 8px; display: block; }
+.news-content h3{ margin-bottom: 8px; }
+.news-content p{ color: var(--fg-dim); font-size: 14px; line-height: 1.5; }
+
 @media (prefers-reduced-motion: reduce){ *{ animation: none !important; transition: none !important; } }
