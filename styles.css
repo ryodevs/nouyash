@@ -52,8 +52,13 @@ a:focus-visible, button:focus-visible{ outline: 1px solid var(--fg); outline-off
 .btn-cmd.primary:hover{ background: var(--fg-dim); }
 
 /* hero, single column always, no fragile side-by-side layout */
-.hero{ padding: 44px 0 8px; }
-.hello{ font-size: clamp(26px, 7vw, 40px); font-weight: 700; line-height: 1.2; margin-bottom: 24px; }
+.hero{ padding: 44px 0 8px; position: relative; overflow: hidden; }
+.hero::before{
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, var(--bg3) 0%, var(--bg2) 100%);
+    z-index: -1; opacity: 0.3;
+}
+.hello{ font-size: clamp(26px, 7vw, 40px); font-weight: 700; line-height: 1.2; margin-bottom: 24px; background: var(--fg); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
 .facts-list{ display:flex; flex-direction: column; gap: 6px; margin-bottom: 28px; font-size: 14px; }
 .facts-list .row{ display:flex; gap: 10px; flex-wrap: wrap; }
@@ -104,6 +109,8 @@ footer{ padding: 48px 0; text-align: center; }
 .social-link:hover{ color: var(--fg); border-color: var(--fg); }
 .social-link img{ width: 16px; height: 16px; }
 .foot-meta{ margin-top: 24px; font-size: 12px; color: var(--gray); }
+
+.hero-divider{ width: 40px; height: 1px; background: var(--fg-dim); margin: 24px 0; }
 
 /* newsletter */
 .newsletter{ max-width: 400px; margin: 0 auto; text-align: center; }
